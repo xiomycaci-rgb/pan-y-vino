@@ -3,150 +3,238 @@
    🎨 Para cambiar colores, edita solo las variables de aquí abajo
    ════════════════════════════════════════════════════════ */
 :root {
-  --petroleo: #0D6476;      /* 🌊 azul petróleo del logo */
-  --petroleo-oscuro: #08424f;
-  --dorado: #FFBD59;        /* ✨ dorado del marco del logo */
+  --petroleo: #17505F;      /* 🌊 fondo de la escena */
+  --noche: #0E1F2F;         /* 🌙 azul noche (header después del Hero, menú móvil, secciones) */
+  --dorado: #FFBD59;        /* ✨ dorado del logo */
   --crema: #FFF4DC;
-  --vino: #C0283D;
-  --oliva: #6b6a2f;         /* 🚪 verde oliva de la puerta */
-  --fuente: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vela: #B3262E;          /* 🕯️ rojo vela del botón Reserve */
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --header-h: 72px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-html.is-loading, html.is-loading body { overflow: hidden; }   /* 🔒 sin scroll mientras carga */
-body { margin: 0; background: var(--petroleo); color: var(--crema); font-family: var(--fuente); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+html.is-loading, html.is-loading body, html.menu-open, html.menu-open body { overflow: hidden; }
+body { margin: 0; background: var(--noche); color: var(--crema); font-family: var(--sans); }
 img { display: block; max-width: 100%; }
+a { color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ─────────────  FASE 0 · PRELOADER  ───────────── */
+/* ─────────────  🎬 PRELOADER (solo un velo)  ───────────── */
 #preloader {
-  position: fixed; inset: 0; z-index: 100;
-  display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 50;
   background: var(--petroleo);
-  height: 100vh; height: 100svh;                 /* 📱 100svh evita saltos en Safari */
+  pointer-events: none;
+  /* 🛟 seguro por si el JavaScript falla: el velo se desvanece solo */
+  animation: velo-seguro .4s ease 2.5s forwards;
 }
-.pre-inner { display: flex; flex-direction: column; align-items: center; width: min(78vw, 400px); }
-.pre-logo {
+@keyframes velo-seguro { to { opacity: 0; visibility: hidden; } }
+html.seen #preloader { opacity: 0; visibility: hidden; animation: none; }
+
+/* ─────────────  🧭 HEADER  ───────────── */
+#site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+  height: var(--header-h);
+  display: flex; align-items: center; gap: 2rem;
+  padding: 0 clamp(16px, 4vw, 56px);
+  padding-top: env(safe-area-inset-top);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color .45s ease, border-color .45s ease, transform .45s ease, backdrop-filter .45s ease;
+}
+#site-header.is-solid {
+  background: rgba(14, 31, 47, .86);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: rgba(255, 189, 89, .55);          /* línea fina dorada inferior */
+}
+#site-header.is-hidden { transform: translateY(-100%); }  /* se oculta al bajar, reaparece al subir */
+
+.header-logo { opacity: 0; visibility: hidden; margin-right: auto; }  /* aparece solo al terminar la escena */
+.header-logo img { height: 46px; width: auto; }
+
+.nav { display: flex; align-items: center; gap: clamp(1.2rem, 2.4vw, 2.4rem); }
+.nav a {
+  position: relative; text-decoration: none; padding: .4rem 0;
+  font-size: .74rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--crema);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+}
+.nav a[data-sec]::after {                                   /* ● punto dorado de la sección activa */
+  content: ''; position: absolute; left: 50%; bottom: -6px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--dorado); transform: translateX(-50%) scale(0); transition: transform .3s ease;
+}
+.nav a.is-active::after { transform: translateX(-50%) scale(1); }
+.nav a:hover { color: var(--dorado); }
+.nav-visit {                                                 /* botón secundario: solo borde dorado */
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .62rem 1.05rem !important; border: 1px solid var(--dorado); border-radius: 999px;
+}
+.nav-visit:hover { background: rgba(255, 189, 89, .12); }
+
+.header-right { display: flex; align-items: center; gap: .9rem; }
+
+/* 🔴 RESERVE: el único elemento relleno de la barra */
+.btn-reserve {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 46px; padding: 0 1.7rem; border-radius: 999px;
+  background: var(--vela); color: var(--crema); text-decoration: none;
+  border: 1px solid var(--dorado);
+  font: 600 .76rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase;
+  box-shadow: 0 6px 22px rgba(179, 38, 46, .35);
+}
+.btn-reserve::before {                                       /* ✨ brillo cálido de vela que recorre el botón al pasar el mouse */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 214, 140, .55) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn-reserve:hover::before { transform: translateX(120%); transition: transform .8s ease; }
+.btn-reserve:focus-visible, .btn:focus-visible, .nav a:focus-visible, .burger:focus-visible, #skip:focus-visible { outline: 2px solid var(--dorado); outline-offset: 3px; }
+.btn-reserve--big { height: 58px; padding: 0 2.6rem; font-size: .86rem; margin-top: 1.2rem; }
+
+.burger { display: none; width: 46px; height: 46px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--crema); transition: transform .35s ease, top .35s ease; }
+.burger span:nth-child(1) { top: 18px; } .burger span:nth-child(2) { top: 26px; }
+html.menu-open .burger span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+html.menu-open .burger span:nth-child(2) { top: 22px; transform: rotate(-45deg); }
+
+/* 📱 Menú móvil */
+#mobile-menu {
+  position: fixed; inset: 0; z-index: 85; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--noche); opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s;
+}
+html.menu-open #mobile-menu { opacity: 1; visibility: visible; }
+html.menu-open #site-header { transform: none; background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#mobile-menu nav { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+#mobile-menu nav a:not(.btn-reserve) { font: 500 clamp(2.6rem, 12vw, 3.6rem)/1.1 var(--serif); text-decoration: none; color: var(--crema); }
+#mobile-menu nav a:not(.btn-reserve):hover { color: var(--dorado); }
+.candle { position: absolute; bottom: max(4vh, env(safe-area-inset-bottom)); left: 50%; width: 14px; height: 70px; transform: translateX(-50%); }
+.candle .wax { position: absolute; bottom: 0; left: 0; right: 0; height: 44px; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #d9cbb0, #f6ecd6 55%, #cdbd9f); }
+.candle .wick { position: absolute; bottom: 44px; left: 50%; width: 2px; height: 7px; margin-left: -1px; background: #2b1d14; }
+.candle .flame {
+  position: absolute; bottom: 50px; left: 50%; width: 10px; height: 20px; margin-left: -5px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 70%, #fff6d6 0%, #ffc866 45%, rgba(255, 140, 40, 0) 80%);
+  filter: drop-shadow(0 0 10px rgba(255, 180, 80, .8));
+  transform-origin: 50% 100%; animation: llama 1.6s ease-in-out infinite;
+}
+@keyframes llama { 0%,100% { transform: scale(1, 1) rotate(-1.5deg); opacity: 1; } 35% { transform: scale(.92, 1.08) rotate(2deg); opacity: .9; } 70% { transform: scale(1.04, .95) rotate(-2deg); opacity: 1; } }
+
+/* ─────────────  🚪 ESCENA ÚNICA  ───────────── */
+#escena {
+  position: relative; overflow: hidden;
+  width: 100%; height: 100vh; height: 100svh;               /* 📱 100svh evita saltos en Safari */
+  background: var(--petroleo);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas: "slot slot2" "copy slot2" "ctas slot2" "foot slot2";
+  padding: var(--header-h) clamp(16px, 6vw, 96px) 0;
+  column-gap: clamp(1rem, 4vw, 4rem);
+}
+.copy { grid-area: copy; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }   /* sin z-index mientras carga, para que el logo quede sobre el velo */
+html.ready .copy { z-index: 3; }
+.ctas { grid-area: ctas; position: relative; z-index: 3; display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; margin-top: 2.2rem; }
+.arch-slot {                                                 /* 📐 aquí se dibuja el arco al empezar: proporción 3:4 */
+  grid-area: slot2; align-self: center; justify-self: center;
+  height: min(76svh, 56vw); aspect-ratio: 3 / 4; pointer-events: none; visibility: hidden;
+}
+
+/* logo / H1: por encima del velo del preloader mientras carga */
+.logo-wrap { position: relative; z-index: 60; width: min(36vw, 400px); }
+.copy h1 { margin: 0; line-height: 0; }
+.hero-logo {
   width: 100%; height: auto;
-  --p: 0;                                         /* 0 → 110: la máscara avanza de izquierda a derecha */
+  --p: 0;                                                    /* 0 → 112: la máscara avanza de izquierda a derecha */
   -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1% - 12%), transparent calc(var(--p) * 1%));
           mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1% - 12%), transparent calc(var(--p) * 1%));
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .28));
 }
-.pre-line { width: 100%; height: 1px; margin-top: 1.6rem; background: rgba(255, 189, 89, .22); }
+html.seen .hero-logo { --p: 130; }
+.pre-line { position: absolute; left: 0; right: 0; bottom: -14px; height: 1px; background: rgba(255, 189, 89, .22); transition: opacity .4s ease; }
 .pre-line span { display: block; height: 100%; background: var(--dorado); transform-origin: left center; transform: scaleX(0); }
-.pre-text {
-  margin: 1.1rem 0 0; opacity: 0;
-  font-size: .72rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; text-align: center;
-  color: var(--dorado);
-}
+html.seen .pre-line { opacity: 0; }
+.tagline { margin: 2.1rem 0 0; font-size: .78rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--dorado); text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
 
-/* ─────────────  HEADER  ───────────── */
-#site-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 14px;
-  background: linear-gradient(to bottom, rgba(8, 66, 79, .78), rgba(8, 66, 79, 0));
-  opacity: 0; visibility: hidden; transform: translateY(-14px);   /* 👻 oculto hasta terminar la puerta */
-  transition: background-color .4s ease, backdrop-filter .4s ease;
-}
-#site-header.is-solid { background: rgba(13, 100, 118, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.header-logo img { height: 44px; width: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 1.7rem; border-radius: 999px; text-decoration: none; font: 500 .74rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; transition: background-color .3s, color .3s, border-color .3s; }
+.btn--gold { border: 1px solid var(--dorado); color: var(--crema); background: rgba(14, 31, 47, .18); }
+.btn--gold:hover { background: var(--dorado); color: var(--noche); }
+.btn--ghost { border: 1px solid rgba(255, 244, 220, .35); color: var(--crema); }
+.btn--ghost:hover { border-color: var(--crema); }
 
-/* ─────────────  SKIP  ───────────── */
-#skip {
-  position: fixed; top: max(16px, env(safe-area-inset-top)); right: clamp(16px, 4vw, 48px); z-index: 70;
-  padding: .55rem 1.1rem; border-radius: 999px; cursor: pointer;
-  font: 500 .72rem/1 var(--fuente); letter-spacing: .24em; text-transform: uppercase;
-  color: var(--crema); background: rgba(8, 66, 79, .45);
-  border: 1px solid rgba(255, 244, 220, .45);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  opacity: 0; visibility: hidden;
-  transition: background-color .25s, border-color .25s, color .25s;
-}
-#skip:hover, #skip:focus-visible { background: var(--dorado); border-color: var(--dorado); color: var(--petroleo-oscuro); outline: none; }
-
-/* ─────────────  FASE 1 · LA PUERTA  ───────────── */
-#puerta {
-  position: relative; overflow: hidden;
-  width: 100%; height: 100vh; height: 100svh;
-  background: #0b1418;
-}
-
-/* fondo difuminado (rellena los lados en pantallas anchas) */
-.door-bg {
-  position: absolute; inset: -6%;
-  background: url('../img/puerta.webp') center / cover no-repeat;
-  filter: blur(26px) brightness(.5) saturate(1.2);
-}
-
-.door-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-
-/* 🎥 la "cámara": tamaño = foto completa lo más grande posible sin recortar el arco */
-.door-cam {
-  position: relative; flex: none;
-  width: min(112vw, calc(100svh * 0.886));
-  aspect-ratio: 707 / 798;
-  transform-origin: 46.7% 51.5%;                  /* 📍 centro del hueco oscuro de la puerta (en %) */
-  will-change: transform;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
-                      linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
-                      linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-          mask-composite: intersect;
-}
-.door-img { width: 100%; height: 100%; object-fit: cover; }
-
-/* ✨ bombillas del arco que parpadean (las crea main.js) */
+/* 🎞️ capa del arco (se recorta con clip-path desde main.js) */
+.arch-layer { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #0b1418; clip-path: inset(14% 6% 14% 54% round 220px 220px 0 0); }
+.door-cam { position: absolute; left: 0; top: 0; width: 707px; height: 798px; transform-origin: 0 0; will-change: transform; }
+.door-img { width: 100%; height: 100%; }
 .door-lights { position: absolute; inset: 0; pointer-events: none; }
 .door-lights i {
-  position: absolute; border-radius: 50%;
-  transform: translate(-50%, -50%);
+  position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(255, 236, 190, .95) 0%, rgba(255, 196, 110, .55) 35%, rgba(255, 170, 70, 0) 70%);
   mix-blend-mode: screen;
 }
+.door-glow { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255, 214, 150, .95) 0%, rgba(255, 170, 80, .45) 28%, rgba(255, 150, 60, 0) 62%); }
+.salon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; opacity: 0; transform-origin: 50% 50%; }
+.veil { position: absolute; inset: 0; opacity: 0; background: rgba(10, 24, 44, .45); pointer-events: none; }   /* 🌙 velo azul noche 45 % */
 
-.door-dim {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 20%, rgba(4, 10, 14, .7) 100%);
-}
+.arch-ring { position: absolute; inset: 0; z-index: 2; background: var(--dorado); pointer-events: none; clip-path: path(evenodd, 'M0 0Z'); }
 
-/* 🏠 salón interior revelado con clip-path circular (lo anima main.js) */
-.salon { position: absolute; inset: 0; clip-path: circle(0% at 50% 50%); -webkit-clip-path: circle(0% at 50% 50%); }
-.salon img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform-origin: 50% 50%; }
-
-/* 💧 indicador "Scroll to enter" */
+/* 💧 indicador Scroll */
 .scroll-hint {
-  position: absolute; left: 50%; bottom: max(4.5svh, env(safe-area-inset-bottom)); z-index: 5;
-  transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: .55rem;
-  pointer-events: none;
+  position: absolute; z-index: 4; left: 25%; bottom: max(3.2svh, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem; pointer-events: none;
 }
-.scroll-hint__text {
-  font-size: .7rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--crema);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .8);
-}
-.wine-drop { overflow: visible; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55)); animation: gota 2.2s cubic-bezier(.55, 0, .75, .4) infinite; }
+.scroll-hint__text { font-size: .68rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--crema); text-shadow: 0 1px 10px rgba(0, 0, 0, .6); transition: color .5s, letter-spacing .5s; }
+.wine-drop { overflow: visible; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45)); animation: gota 2.2s cubic-bezier(.55, 0, .75, .4) infinite; }
+.scroll-hint.is-nudging .scroll-hint__text { color: var(--dorado); letter-spacing: .42em; }   /* a los 5 s sin scroll: solo se resalta */
+.scroll-hint.is-nudging .wine-drop { animation-duration: 1.5s; transform-origin: center; filter: drop-shadow(0 0 8px rgba(224, 57, 77, .8)); }
 @keyframes gota {
   0%   { transform: translateY(-10px) scale(.5);  opacity: 0; }
   18%  { transform: translateY(-4px)  scale(1);   opacity: 1; }
-  78%  { transform: translateY(26px)  scale(1, 1.18); opacity: 1; }
-  100% { transform: translateY(34px)  scale(1, 1.3);  opacity: 0; }
+  78%  { transform: translateY(24px)  scale(1, 1.18); opacity: 1; }
+  100% { transform: translateY(32px)  scale(1, 1.3);  opacity: 0; }
 }
 
-/* ─────────────  HERO (provisional)  ───────────── */
-#hero {
-  position: relative; display: grid; place-items: center; text-align: center;
-  min-height: 100vh; min-height: 100svh; padding: 8rem 1.5rem 5rem;
-  background:
-    linear-gradient(to bottom, rgba(6, 30, 38, .55), rgba(6, 30, 38, .72)),
-    url('../img/salon.webp') 50% 55% / cover no-repeat;
+/* ⏭️ Skip discreto (abajo a la derecha) */
+#skip {
+  position: absolute; z-index: 6; right: clamp(16px, 4vw, 56px); bottom: max(3.2svh, env(safe-area-inset-bottom));
+  padding: .5rem .2rem; border: 0; background: transparent; cursor: pointer;
+  font: 500 .66rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: rgba(255, 244, 220, .78);
+  border-bottom: 1px solid rgba(255, 244, 220, .35); text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
 }
-.hero-logo { width: min(80vw, 520px); height: auto; margin: 0 auto; }
-.hero-tag { margin: 1.6rem 0 0; font-size: .8rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--dorado); }
+#skip:hover { color: var(--dorado); border-bottom-color: var(--dorado); }
+
+/* ─────────────  📖 SECCIONES SIGUIENTES (provisionales)  ───────────── */
+.block { padding: clamp(5rem, 12vw, 9rem) clamp(20px, 8vw, 120px); background: var(--noche); text-align: center; }
+.block--alt { background: #0b1826; }
+.block h2 { margin: 0 0 1.2rem; font: 500 clamp(2.4rem, 6vw, 4rem)/1.05 var(--serif); }
+.block p { max-width: 38rem; margin: 0 auto; line-height: 1.7; color: rgba(255, 244, 220, .78); }
+
+/* ─────────────  📱 MÓVIL  ───────────── */
+@media (max-width: 768px) {
+  :root { --header-h: 64px; }
+  #escena {
+    grid-template-columns: 1fr; grid-template-rows: auto 1fr auto;
+    grid-template-areas: "copy" "slot2" "ctas";
+    padding: calc(var(--header-h) + 14px) 16px 90px; row-gap: 14px;
+  }
+  .nav { display: none; }                                    /* en móvil: Reserve compacto + hamburguesa */
+  .burger { display: block; }
+  .btn-reserve { height: 40px; padding: 0 1.15rem; font-size: .7rem; }
+  .header-logo img { height: 40px; }
+  .logo-wrap { width: min(54vw, 230px, 22svh); }
+  .tagline { margin-top: 1.5rem; font-size: .66rem; letter-spacing: .26em; }
+  .arch-slot { width: min(90vw, calc((100svh - 405px) * .75)); height: auto; }
+  .ctas { margin-top: 0; }
+  .btn { height: 46px; padding: 0 1.3rem; font-size: .68rem; }
+  .scroll-hint { left: 50%; bottom: max(1.4svh, env(safe-area-inset-bottom)); }
+  .scroll-hint .wine-drop { height: 16px; width: 11px; }
+  #skip { bottom: max(2.2svh, env(safe-area-inset-bottom)); right: 16px; }
+  .btn-reserve:not(.btn-reserve--big) { animation: pulso 6s ease-in-out infinite; }   /* 💛 pulso suave del borde dorado cada 6 s */
+}
+@keyframes pulso { 0%, 82%, 100% { box-shadow: 0 6px 22px rgba(179, 38, 46, .35), 0 0 0 0 rgba(255, 189, 89, 0); } 90% { box-shadow: 0 6px 22px rgba(179, 38, 46, .35), 0 0 0 7px rgba(255, 189, 89, .35); } }
 
 /* ♿ Si la persona prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-  .wine-drop { animation: none; opacity: 1; }
+  .wine-drop, .candle .flame, .btn-reserve { animation: none !important; }
+  .btn-reserve::before { display: none; }
 }
