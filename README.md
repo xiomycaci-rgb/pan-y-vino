@@ -5,6 +5,8 @@ Web estática (sin build). Sube TODO el contenido de esta carpeta a GitHub y con
 - `index.html` · estructura
 - `css/style.css` · estilos y colores (variables al principio)
 - `js/main.js` · animaciones del Hero y La Historia (bloque CONFIG al principio para tiempos, zoom y bombillas)
+- `js/reserve.js` · panel lateral de reservas (bloque CONFIG al principio: días abiertos, horas, ambientes, dirección)
+- `css/reserve.css` · estilos del panel y del pase de reserva
 - `js/menu.js` · La Carta: pinta el menú desde `data/menu.json` y anima la copa
 - `data/menu.json` · TODA la carta (platos, precios, maridajes, paella)
 - `data/menu.csv` · la misma carta para editar en hoja de cálculo
@@ -52,3 +54,11 @@ La carta se carga con `fetch`, así que no funciona abriendo `index.html` con do
 
 ## Pendiente de confirmar con el cliente
 Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la carta) · textos generales de maridaje por categoría · carta de vinos.
+
+## Reservas (panel lateral, demo)
+- El botón `Reserve` del header y del menú móvil (los que llevan `data-reserve`) abren un panel de 4 pasos: personas · fecha · hora y ambiente · nombre y teléfono. Al confirmar se muestra un pase de reserva.
+- Para que otro botón abra el panel, añade el atributo `data-reserve` a ese enlace o botón.
+- Días abiertos: martes a sábado (`openDays` en `js/reserve.js`). Domingos, lunes y fechas pasadas salen deshabilitados; las horas ya pasadas de hoy también (hora de Tallinn).
+- Es una **demo**: no envía nada. Para conectarlo (TableOnline, DinnerBooking o WhatsApp), la función `submit()` de `js/reserve.js` es el punto donde ya están todos los datos (`state`).
+- Sin JavaScript, el botón Reserve sigue abriendo el WhatsApp del local.
+- El botón "Pre-order paella" de La Carta no cambia: sigue abriendo WhatsApp.

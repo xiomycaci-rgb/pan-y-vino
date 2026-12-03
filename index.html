@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reserve.css">
 
   <!-- 🔎 Datos estructurados para Google (añade la dirección exacta cuando la tengas) -->
   <script type="application/ld+json">
@@ -67,8 +68,8 @@
     </nav>
 
     <div class="header-right">
-      <!-- 🔴 Reserve: WhatsApp del local con mensaje prellenado (los ___ los completa la persona) -->
-      <a class="btn-reserve" href="https://wa.me/3725258517?text=Hi!%20I'd%20like%20to%20book%20a%20table%20at%20Pan%20y%20Vino%20for%20___%20people%20on%20___%20at%20___." target="_blank" rel="noopener">Reserve</a>
+      <!-- 🔴 Reserve: abre el panel de reservas (js/reserve.js). El href de WhatsApp queda como plan B si falla el JavaScript -->
+      <a class="btn-reserve" data-reserve aria-haspopup="dialog" href="https://wa.me/3725258517?text=Hi!%20I'd%20like%20to%20book%20a%20table%20at%20Pan%20y%20Vino%20for%20___%20people%20on%20___%20at%20___." target="_blank" rel="noopener">Reserve</a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
@@ -79,7 +80,7 @@
       <a href="#story">Story</a>
       <a href="#menu">Menu</a>
       <a href="https://www.google.com/maps/search/?api=1&query=Pan+y+Vino+Tallinn" target="_blank" rel="noopener">Visit us</a>
-      <a class="btn-reserve btn-reserve--big" href="https://wa.me/3725258517?text=Hi!%20I'd%20like%20to%20book%20a%20table%20at%20Pan%20y%20Vino%20for%20___%20people%20on%20___%20at%20___." target="_blank" rel="noopener">Reserve</a>
+      <a class="btn-reserve btn-reserve--big" data-reserve aria-haspopup="dialog" href="https://wa.me/3725258517?text=Hi!%20I'd%20like%20to%20book%20a%20table%20at%20Pan%20y%20Vino%20for%20___%20people%20on%20___%20at%20___." target="_blank" rel="noopener">Reserve</a>
     </nav>
     <div class="candle" aria-hidden="true"><i class="flame"></i><i class="wick"></i><i class="wax"></i></div>
   </div>
@@ -319,5 +320,6 @@
   <script src="js/vendor/ScrollToPlugin.min.js"></script>
   <script src="js/menu.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/reserve.js"></script>
 </body>
 </html>
