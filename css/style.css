@@ -141,8 +141,8 @@ html.ready .copy { z-index: 3; }
 }
 
 /* logo / H1: por encima del velo del preloader mientras carga */
-.logo-wrap { position: relative; z-index: 60; width: min(36vw, 400px); }
-.copy h1 { margin: 0; line-height: 0; }
+.logo-wrap { display: block; position: relative; z-index: 60; width: min(36vw, 400px); line-height: 0; }
+.copy h1 { margin: 0; display: flex; flex-direction: column; align-items: center; font-weight: 400; }
 .hero-logo {
   width: 100%; height: auto;
   --p: 0;                                                    /* 0 → 112: la máscara avanza de izquierda a derecha */
@@ -151,10 +151,17 @@ html.ready .copy { z-index: 3; }
   filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .28));
 }
 html.seen .hero-logo { --p: 130; }
-.pre-line { position: absolute; left: 0; right: 0; bottom: -14px; height: 1px; background: rgba(255, 189, 89, .22); transition: opacity .4s ease; }
+.pre-line { display: block; position: absolute; left: 0; right: 0; bottom: -14px; height: 1px; background: rgba(255, 189, 89, .22); transition: opacity .4s ease; }
 .pre-line span { display: block; height: 100%; background: var(--dorado); transform-origin: left center; transform: scaleX(0); }
 html.seen .pre-line { opacity: 0; }
-.tagline { margin: 2.1rem 0 0; font-size: .78rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--dorado); text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
+.tagline { display: block; margin: 2.1rem 0 0; line-height: 1.4; font-size: .78rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--dorado); text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
+
+/* ✏️ Frase de apoyo (placeholder): sale del flujo para no mover el arco; main.js reserva su altura al centrar */
+.support {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(30rem, 86vw);
+  margin: 1.1rem 0 0; text-align: center; text-wrap: balance; opacity: 0;
+  font: italic 500 clamp(1.2rem, 1.7vw, 1.5rem)/1.35 var(--serif); color: var(--crema); text-shadow: 0 1px 14px rgba(0, 0, 0, .55);
+}
 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 1.7rem; border-radius: 999px; text-decoration: none; font: 500 .74rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; transition: background-color .3s, color .3s, border-color .3s; }
 .btn--gold { border: 1px solid var(--dorado); color: var(--crema); background: rgba(14, 31, 47, .18); }
@@ -173,8 +180,41 @@ html.seen .pre-line { opacity: 0; }
   mix-blend-mode: screen;
 }
 .door-glow { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255, 214, 150, .95) 0%, rgba(255, 170, 80, .45) 28%, rgba(255, 150, 60, 0) 62%); }
-.salon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; opacity: 0; transform-origin: 50% 50%; }
-.veil { position: absolute; inset: 0; opacity: 0; background: rgba(10, 24, 44, .45); pointer-events: none; }   /* 🌙 velo azul noche 45 % */
+.salon { position: absolute; inset: 0; opacity: 0; transform-origin: 50% 50%; overflow: hidden; }
+.salon-kb { position: absolute; inset: 0; transform-origin: 50% 50%; animation: kenburns 30s ease-in-out infinite alternate; }   /* 🎥 zoom lento 1,05 → 1,12 en 30 s */
+.salon-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+@keyframes kenburns { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+
+/* 🕯️ Luz de vela: halos cálidos de bajo contraste, radial-gradient animado (sin vídeo) */
+.halo {
+  position: absolute; left: -999px; top: -999px; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  transform: translate(-50%, -50%); mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 190, 105, .34) 0%, rgba(255, 150, 60, .15) 38%, rgba(255, 140, 50, 0) 70%);
+  animation: titilar var(--d, 5s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes titilar {                                            /* parpadeo muy suave */
+  0%, 100% { opacity: .78; scale: 1; }
+  22% { opacity: .96; scale: 1.03; }
+  41% { opacity: .7;  scale: .985; }
+  63% { opacity: .92; scale: 1.02; }
+  82% { opacity: .74; scale: 1; }
+}
+
+.veil {                                                          /* 🌙 velo azul noche 45 %; el cursor de vela le abre un hueco */
+  position: absolute; inset: 0; opacity: 0; background: rgba(10, 24, 44, .45); pointer-events: none;
+  --mx: -999px; --my: -999px; --r: 0px;
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0, 0, 0, .08) 0, rgba(0, 0, 0, .08) calc(var(--r) * .22), #000 var(--r));
+          mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0, 0, 0, .08) 0, rgba(0, 0, 0, .08) calc(var(--r) * .22), #000 var(--r));
+}
+
+/* 🕯️ Cursor de vela (solo escritorio con mouse; en móvil queda solo el parpadeo ambiente) */
+.candle-light { position: absolute; left: 0; top: 0; width: 440px; height: 440px; opacity: 0; pointer-events: none; transform: translate3d(-999px, -999px, 0); will-change: transform; mix-blend-mode: screen; transition: opacity .45s ease; }
+.candle-light i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 150, .32) 0%, rgba(255, 170, 80, .15) 30%, rgba(255, 150, 60, 0) 68%); animation: luz-cursor 3.2s ease-in-out infinite; }
+.candle-light i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: radial-gradient(circle, #fff6d6 0, #ffc866 55%, rgba(255, 160, 60, 0) 100%); box-shadow: 0 0 14px 4px rgba(255, 190, 100, .65); }
+@keyframes luz-cursor { 0%, 100% { opacity: .9; scale: 1; } 40% { opacity: 1; scale: 1.04; } 70% { opacity: .82; scale: .97; } }
+#escena.is-candle .candle-light { opacity: 1; }
+html.candle-cursor #escena.is-candle { cursor: none; }
+html.candle-cursor #escena.is-candle a, html.candle-cursor #escena.is-candle button { cursor: pointer; }
 
 .arch-ring { position: absolute; inset: 0; z-index: 2; background: var(--dorado); pointer-events: none; clip-path: path(evenodd, 'M0 0Z'); }
 
@@ -183,15 +223,17 @@ html.seen .pre-line { opacity: 0; }
   position: absolute; z-index: 4; left: 25%; bottom: max(3.2svh, env(safe-area-inset-bottom)); transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: .5rem; pointer-events: none;
 }
+.scroll-hint__track { position: relative; display: block; width: 14px; height: 54px; }
+.scroll-hint__line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, rgba(255, 244, 220, .65), rgba(255, 244, 220, .12)); }
 .scroll-hint__text { font-size: .68rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--crema); text-shadow: 0 1px 10px rgba(0, 0, 0, .6); transition: color .5s, letter-spacing .5s; }
-.wine-drop { overflow: visible; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45)); animation: gota 2.2s cubic-bezier(.55, 0, .75, .4) infinite; }
+.wine-drop { position: absolute; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45)); animation: gota 2.2s cubic-bezier(.55, 0, .75, .4) infinite; }
 .scroll-hint.is-nudging .scroll-hint__text { color: var(--dorado); letter-spacing: .42em; }   /* a los 5 s sin scroll: solo se resalta */
 .scroll-hint.is-nudging .wine-drop { animation-duration: 1.5s; transform-origin: center; filter: drop-shadow(0 0 8px rgba(224, 57, 77, .8)); }
 @keyframes gota {
-  0%   { transform: translateY(-10px) scale(.5);  opacity: 0; }
-  18%  { transform: translateY(-4px)  scale(1);   opacity: 1; }
-  78%  { transform: translateY(24px)  scale(1, 1.18); opacity: 1; }
-  100% { transform: translateY(32px)  scale(1, 1.3);  opacity: 0; }
+  0%   { transform: translateY(-4px) scale(.5);  opacity: 0; }
+  18%  { transform: translateY(0)     scale(1);   opacity: 1; }
+  78%  { transform: translateY(28px)  scale(1, 1.15); opacity: 1; }
+  100% { transform: translateY(36px)  scale(1, 1.3);  opacity: 0; }
 }
 
 /* ⏭️ Skip discreto (abajo a la derecha) */
@@ -215,19 +257,22 @@ html.seen .pre-line { opacity: 0; }
   #escena {
     grid-template-columns: 1fr; grid-template-rows: auto 1fr auto;
     grid-template-areas: "copy" "slot2" "ctas";
-    padding: calc(var(--header-h) + 14px) 16px 90px; row-gap: 14px;
+    padding: calc(var(--header-h) + 14px) 16px 112px; row-gap: 14px;
   }
+  .salon-img { object-position: 2% 55%; }                    /* 🕯️ en móvil la foto se centra en las velas */
   .nav { display: none; }                                    /* en móvil: Reserve compacto + hamburguesa */
   .burger { display: block; }
   .btn-reserve { height: 40px; padding: 0 1.15rem; font-size: .7rem; }
   .header-logo img { height: 40px; }
   .logo-wrap { width: min(54vw, 230px, 22svh); }
   .tagline { margin-top: 1.5rem; font-size: .66rem; letter-spacing: .26em; }
-  .arch-slot { width: min(90vw, calc((100svh - 405px) * .75)); height: auto; }
-  .ctas { margin-top: 0; }
+  .arch-slot { width: min(90vw, calc((100svh - 470px) * .75)); height: auto; }
+  .ctas { margin-top: 0; flex-direction: column; align-items: center; gap: .7rem; }   /* botones apilados */
+  .ctas .btn { min-width: 12.5rem; }
   .btn { height: 46px; padding: 0 1.3rem; font-size: .68rem; }
   .scroll-hint { left: 50%; bottom: max(1.4svh, env(safe-area-inset-bottom)); }
-  .scroll-hint .wine-drop { height: 16px; width: 11px; }
+  .scroll-hint .wine-drop { height: 16px; width: 11px; left: 1.5px; }
+  .scroll-hint__track { height: 40px; }
   #skip { bottom: max(2.2svh, env(safe-area-inset-bottom)); right: 16px; }
   .btn-reserve:not(.btn-reserve--big) { animation: pulso 6s ease-in-out infinite; }   /* 💛 pulso suave del borde dorado cada 6 s */
 }
@@ -235,6 +280,204 @@ html.seen .pre-line { opacity: 0; }
 
 /* ♿ Si la persona prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-  .wine-drop, .candle .flame, .btn-reserve { animation: none !important; }
+  .wine-drop, .candle .flame, .btn-reserve, .salon-kb, .halo, .candle-light i { animation: none !important; }
+  .salon-kb { transform: scale(1.08); }
+  .halo { opacity: .8; }
+  .wine-drop { transform: translateY(14px); }
   .btn-reserve::before { display: none; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   📖 SECCIÓN 2 · LA HISTORIA / EL LUGAR
+   ════════════════════════════════════════════════════════ */
+.story { position: relative; background: var(--noche); }
+.story .sr-only { white-space: nowrap; }
+
+/* Momento 1 · "Pan y vino" (se fija en pantalla mientras se dibuja) */
+.m1 {
+  position: relative; overflow: hidden; height: 100vh; height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.8rem, 3svh, 2rem);
+  padding: calc(var(--header-h) + 8px) 20px 3svh;
+  background: radial-gradient(ellipse at 50% 42%, #14304a 0%, var(--noche) 62%);
+}
+.m1-art { width: min(94vw, 860px, calc((100svh - 300px) * 1.38)); height: auto; overflow: visible; }
+.m1-art .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.m1-text { margin: 0; text-align: center; max-width: 34rem; text-wrap: balance; }
+.m1-text span { text-wrap: balance; }
+.m1-text__lead { display: block; font: italic 500 clamp(1.7rem, 4vw, 2.9rem)/1.15 var(--serif); color: var(--crema); }
+.m1-text__sub { display: block; margin-top: .9rem; font: 500 clamp(.66rem, 1.2vw, .78rem)/1.7 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--dorado); }
+
+/* Momento 2 · El lugar (mosaico con parallax) */
+.m2 { padding: clamp(4rem, 10vw, 9rem) clamp(16px, 5vw, 80px) clamp(3rem, 7vw, 6rem); background: var(--noche); }
+.m2-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(12px, 2vw, 28px); max-width: 1240px; margin: 0 auto; align-items: start; }
+.ph { position: relative; margin: 0; will-change: transform; }
+.ph-frame { position: relative; overflow: hidden; border-radius: 4px; background: #0b1418; }
+.ph-frame > img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }   /* 8 % de sobra para el parallax interno */
+.ph figcaption { margin-top: .75rem; font: 500 .66rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: rgba(255, 244, 220, .62); }
+.ph--salon   { grid-column: 1 / 9;  grid-row: 1; }
+.ph--entrada { grid-column: 9 / 13; grid-row: 1; margin-top: clamp(30px, 6vw, 90px); }
+.ph--patio   { grid-column: 2 / 12; grid-row: 2; margin-top: clamp(36px, 6vw, 100px); }
+.ph--salon .ph-frame   { aspect-ratio: 16 / 10; }
+.ph--entrada .ph-frame { aspect-ratio: 4 / 5; }
+.ph--patio .ph-frame   { aspect-ratio: 16 / 9; }
+
+/* cita flotante sobre el salón */
+.ph--salon .ph-frame::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgba(10, 24, 44, .78), rgba(10, 24, 44, 0)); pointer-events: none; }
+.floating-quote { position: absolute; z-index: 2; left: 5%; bottom: 7%; max-width: min(24ch, 78%); margin: 0; }
+.floating-quote p { margin: 0; font: italic 500 clamp(1.3rem, 2.7vw, 2.4rem)/1.15 var(--serif); color: var(--crema); text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+
+/* patio: atardecer → noche (las variables las mueve main.js con el scroll; por defecto = estado final, de noche) */
+.ph--patio { --b: .88; --s: 1; --c: 1; --dusk: 0; --night: .45; --lights: 1; }
+.patio-base   { filter: brightness(var(--b)) saturate(var(--s)) contrast(var(--c)); }
+.patio-lights { mix-blend-mode: screen; opacity: var(--lights); filter: brightness(.85) contrast(2.6) saturate(1.25); }
+.patio-dusk   { position: absolute; inset: 0; opacity: var(--dusk); mix-blend-mode: overlay; pointer-events: none; background: linear-gradient(180deg, rgba(255, 140, 80, .7) 0%, rgba(210, 100, 120, .45) 45%, rgba(255, 170, 90, .15) 100%); }
+.patio-night  { position: absolute; inset: 0; opacity: var(--night); mix-blend-mode: multiply; pointer-events: none; background: #0a1c3c; }
+
+/* Momento 3 · La persona detrás (versión mínima hasta tener los datos del dueño) */
+.m3 { padding: clamp(2rem, 6vw, 5rem) 24px clamp(4rem, 9vw, 7rem); text-align: center; background: var(--noche); }
+.m3-line { position: relative; max-width: 34rem; margin: 0 auto; padding-top: 2rem; font: italic 500 clamp(1.4rem, 2.6vw, 2rem)/1.4 var(--serif); color: var(--crema); }
+.m3-line::before { content: ''; position: absolute; top: 0; left: 50%; width: 48px; height: 1px; background: var(--dorado); transform: translateX(-50%); }
+
+/* 🧵 Franja de textil andino: 24 px, seis hilos de 4 px que se tejen de izquierda a derecha una sola vez */
+.textile { display: flex; flex-direction: column; height: 24px; width: 100%; background: var(--noche); }
+.textile i { display: block; height: 4px; background: url(../img/textil.svg) 0 0 repeat-x; background-size: 96px 24px; }
+.textile i:nth-child(2) { background-position: 0 -4px; }
+.textile i:nth-child(3) { background-position: 0 -8px; }
+.textile i:nth-child(4) { background-position: 0 -12px; }
+.textile i:nth-child(5) { background-position: 0 -16px; }
+.textile i:nth-child(6) { background-position: 0 -20px; }
+
+@media (max-width: 768px) {
+  .m2-grid { grid-template-columns: 1fr; gap: 30px; }
+  .ph--salon, .ph--entrada, .ph--patio { grid-column: 1; grid-row: auto; margin-top: 0; }
+  .ph--entrada { width: 74%; margin-left: auto; }
+  .ph--patio .ph-frame { aspect-ratio: 4 / 3; }
+  .ph--salon .ph-frame { aspect-ratio: 4 / 3; }
+  .floating-quote { max-width: 82%; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   🍷 SECCIÓN 3 · LA CARTA & MARIDAJES
+   🎨 Papel crema con franjas mostaza (opción recomendada). Para el papel mostaza completo de la carta
+      impresa, cambia --papel por #F2C21B y --franja por #F6EBD7.
+   ════════════════════════════════════════════════════════ */
+.carta {
+  --papel: #F6EBD7;           /* 📜 papel crema cálido */
+  --franja: #E3B23C;          /* 🟡 franjas mostaza */
+  --tinta: #12263F;           /* 🖋️ tinta marino */
+  --cond: 'Oswald', 'Arial Narrow', 'Roboto Condensed', Impact, sans-serif;
+  --stick-top: calc(var(--header-h) + 14px);
+  position: relative; background: #0b1826; padding: clamp(3rem, 8vw, 7rem) clamp(12px, 4vw, 56px) clamp(4rem, 9vw, 8rem);
+}
+html.hdr-off .carta, html.hdr-off .carta-glass { --stick-top: 14px; }
+
+.carta-paper {
+  position: relative; max-width: 1120px; margin: 0 auto; color: var(--tinta); background: var(--papel);
+  border-radius: 3px; box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 244, 220, .06);
+  background-image: radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, .5), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(190, 150, 90, .14), transparent 55%);
+}
+.paper-band { height: 16px; background: var(--franja); border-radius: 3px 3px 0 0; box-shadow: inset 0 -4px 0 -2px rgba(179, 38, 46, .85); }
+.paper-band--end { border-radius: 0 0 3px 3px; box-shadow: inset 0 4px 0 -2px rgba(179, 38, 46, .85); }
+
+.carta-head { padding: clamp(2rem, 5vw, 3.6rem) clamp(1.1rem, 4vw, 3.5rem) clamp(1.2rem, 3vw, 2rem); text-align: center; }
+.carta-head h2 { margin: 0; font: 600 clamp(2.2rem, 5.5vw, 3.8rem)/1 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
+.carta-head h2 span { color: var(--vela); font-family: var(--serif); font-style: italic; font-weight: 500; text-transform: none; padding: 0 .1em; }
+.carta-head p { margin: .8rem 0 0; font: italic 500 clamp(1.1rem, 2vw, 1.4rem)/1.3 var(--serif); color: rgba(18, 38, 63, .75); }
+
+/* estructura: copa a la izquierda (sticky), categorías a la derecha */
+.carta-body { display: grid; grid-template-columns: minmax(150px, 26%) 1fr; gap: clamp(1rem, 4vw, 3.5rem); padding: 0 clamp(1.1rem, 4vw, 3.5rem) clamp(2rem, 5vw, 3.5rem); align-items: start; }
+.carta-glass {
+  --stick-top: calc(var(--header-h) + 14px);
+  position: sticky; top: var(--stick-top); transition: top .45s ease;
+  height: min(calc(100svh - var(--stick-top) - 28px), 600px);
+  display: flex; flex-direction: column; align-items: center; gap: .9rem;
+}
+.glass { position: relative; flex: 1 1 auto; min-height: 0; aspect-ratio: 200 / 520; max-width: 100%; }
+.glass svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.glass-fill { clip-path: inset(47.3% 0 0 0); }
+.glass-label { flex: none; margin: 0; min-height: 2.4em; text-align: center; font: 500 .7rem/1.3 var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--vela); }
+
+/* leyenda de colores */
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.1rem; margin: 0 0 1.6rem; padding-bottom: 1rem; border-bottom: 1px dotted rgba(18, 38, 63, .35); font: 500 .66rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.legend-t { color: var(--vela); font-weight: 600; }
+.legend-i { display: inline-flex; align-items: center; gap: .4rem; }
+.legend-hint { margin-left: auto; color: rgba(18, 38, 63, .55); letter-spacing: .1em; }
+.wdot { display: inline-block; flex: none; width: .72em; height: .72em; border-radius: 50%; background: var(--c); border: 1px solid rgba(18, 38, 63, .55); vertical-align: baseline; }
+.legend .wdot { width: .95em; height: .95em; }
+
+/* categorías */
+.carta-loading { margin: 3rem 0; text-align: center; font: italic 500 1.3rem/1.4 var(--serif); color: rgba(18, 38, 63, .7); }
+.cat { margin: 0 0 clamp(2rem, 4.5vw, 3.2rem); }
+.cat-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cat h3 { margin: 0; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--cond); text-transform: uppercase; letter-spacing: .04em; }
+.cat-icon { flex: none; width: 34px; height: 34px; color: var(--vela); }
+.cat-rule { height: 2px; margin: .55rem 0 .8rem; background: var(--vela); transform-origin: left center; }   /* filete rojo: main.js lo dibuja de izquierda a derecha */
+.cat-note { margin: 0 0 .7rem; font: italic 500 1.02rem/1.35 var(--serif); color: rgba(18, 38, 63, .78); }
+.cat-pair { display: flex; align-items: center; gap: .4rem; margin: 0 0 .5rem; font: 500 .66rem/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(18, 38, 63, .7); }
+.cat-pair span { margin-left: .3rem; }
+.dishes { list-style: none; margin: 0; padding: 0; }
+.dish { border-radius: 4px; transition: background-color .3s; }
+.dish.is-open { background: rgba(227, 178, 60, .16); }
+.dish-row {
+  display: flex; align-items: baseline; gap: .5rem; width: 100%; padding: .5rem .35rem; margin: 0;
+  border: 0; background: none; color: inherit; text-align: left; font: 600 clamp(1.05rem, 1.7vw, 1.28rem)/1.25 var(--serif);
+}
+button.dish-row { cursor: pointer; }
+button.dish-row:focus-visible { outline: 2px solid var(--vela); outline-offset: 1px; border-radius: 4px; }
+.dish-name { flex: 0 1 auto; }
+.dish-dots { display: inline-flex; gap: .22rem; align-self: center; }
+.dish-lead { flex: 1 1 1rem; min-width: 1rem; align-self: flex-end; margin-bottom: .32em; border-bottom: 2px dotted rgba(18, 38, 63, .45); }   /* línea punteada como en la carta */
+.dish-price { flex: none; font-variant-numeric: lining-nums tabular-nums; }
+button.dish-row:hover .dish-name { color: var(--vela); }
+
+/* nota de maridaje desplegable */
+.dish-note { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.dish-note > div { overflow: hidden; }
+.dish.is-open .dish-note { grid-template-rows: 1fr; }
+.dish-note p { display: flex; gap: .55rem; align-items: baseline; margin: 0; padding: .1rem .35rem .8rem; font: 400 .88rem/1.5 var(--sans); color: rgba(18, 38, 63, .88); }
+.dish-note .wdot { margin-top: .1em; }
+.dish-note strong { font-weight: 600; }
+.dish-note .serve { color: var(--vela); }
+
+/* 🥘 bloque de la paella */
+.paella { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); margin: 0 0 clamp(2rem, 4.5vw, 3.2rem); padding: clamp(1.1rem, 3vw, 1.8rem); border: 1.5px solid var(--vela); border-radius: 10px; background: rgba(255, 255, 255, .28); }
+.paella-art { flex: none; width: clamp(110px, 16vw, 160px); height: auto; overflow: visible; }
+.steam path { stroke-dasharray: 5 5; opacity: 0; animation: vapor 5.5s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: 1.4s; } .steam path:nth-child(3) { animation-delay: 2.8s; }
+@keyframes vapor { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: .75; } 100% { opacity: 0; transform: translateY(-10px); } }   /* vapor en bucle muy sutil */
+.paella-copy h3 { margin: 0; font: 600 clamp(1.7rem, 3.4vw, 2.3rem)/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--vela); }
+.paella-copy p { margin: .45rem 0 0; }
+.paella-lead { font: 600 1.15rem/1.3 var(--serif); }
+.paella-types { font: 500 .72rem/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(18, 38, 63, .75); }
+.paella-min { font: italic 500 1rem/1.3 var(--serif); }
+.paella-btn { margin-top: 1rem; height: 46px; }
+.paella-btn:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+/* ⚠️ aviso de alergias */
+.allergy { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 0; padding: .9rem 1.2rem; border: 1px solid var(--tinta); border-radius: 8px; font: 500 .8rem/1.4 var(--serif); font-size: 1.05rem; text-align: center; }
+.allergy svg { flex: none; width: 26px; height: 26px; color: var(--vela); }
+
+@media (max-width: 768px) {
+  .carta { padding-left: 8px; padding-right: 8px; }
+  .carta-body { display: block; padding-top: 0; }
+  /* 📱 la copa queda pequeña arriba, también fija, con la misma lógica */
+  .carta-glass {
+    top: var(--stick-top); z-index: 5; height: auto; flex-direction: row; justify-content: flex-start; gap: .9rem;
+    margin: 0 calc(-1 * clamp(1.1rem, 4vw, 3.5rem)) 1rem; padding: .45rem clamp(1.1rem, 4vw, 3.5rem);
+    background: var(--papel); border-bottom: 1px solid rgba(179, 38, 46, .45);
+  }
+  html.hdr-off .carta-glass { --stick-top: 0px; }               /* sin header: la barra pega arriba del todo */
+  .glass { flex: none; height: 84px; width: auto; }
+  .glass-label { text-align: left; font-size: .78rem; }
+  .legend { gap: .45rem .9rem; }
+  .legend-hint { margin-left: 0; width: 100%; }
+  .paella { flex-direction: column; text-align: center; }
+  .paella-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam path { animation: none; opacity: .55; }
+  .dish-note, .dish { transition: none; }
 }

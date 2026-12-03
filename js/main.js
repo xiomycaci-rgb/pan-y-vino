@@ -42,7 +42,7 @@
   var pre = $('#preloader'), scene = $('#escena'), layer = $('.arch-layer'), cam = $('.door-cam'),
       lightsBox = $('.door-lights'), glow = $('.door-glow'), salon = $('.salon'), veil = $('.veil'),
       ring = $('.arch-ring'), slot = $('.arch-slot'), copy = $('.copy'), ctas = $('.ctas'),
-      logo = $('.hero-logo'), preBar = $('.pre-line span'), hint = $('.scroll-hint'), skip = $('#skip'),
+      support = $('.support'), logo = $('.hero-logo'), preBar = $('.pre-line span'), hint = $('.scroll-hint'), skip = $('#skip'),
       header = $('#site-header'), headerLogo = $('.header-logo');
 
   var esMovil = function () { return window.matchMedia('(max-width: 768px)').matches; };
@@ -115,6 +115,62 @@
   }
 
   /* ═══════════════════════════════════════════
+     🕯️ HALOS de luz de vela: se colocan sobre las velas/lámparas de la foto, sea cual sea el recorte (cover)
+     ═══════════════════════════════════════════ */
+  var SALON = { w: 2011, h: 1273 };
+  var halos = [].slice.call(document.querySelectorAll('.halo')), salonImg = $('.salon-img');
+
+  function colocarHalos() {
+    var W = scene.clientWidth, H = scene.clientHeight;
+    var op = esMovil() ? { x: 0.02, y: 0.55 } : { x: 0.5, y: 0.55 };      // 📱 en móvil el foco queda en las velas (a la izquierda)
+    salonImg.style.objectPosition = (op.x * 100) + '% ' + (op.y * 100) + '%';
+    var s = Math.max(W / SALON.w, H / SALON.h), rw = SALON.w * s, rh = SALON.h * s;
+    var ox = (W - rw) * op.x, oy = (H - rh) * op.y;
+    halos.forEach(function (h) {
+      var size = rw * parseFloat(h.dataset.s) / 100;
+      h.style.width = size + 'px';
+      h.style.left = (ox + rw * parseFloat(h.dataset.x) / 100) + 'px';
+      h.style.top = (oy + rh * parseFloat(h.dataset.y) / 100) + 'px';
+    });
+  }
+  colocarHalos();
+  window.addEventListener('resize', colocarHalos);
+
+  /* ═══════════════════════════════════════════
+     🕯️ CURSOR DE VELA (solo escritorio con mouse): una luz que revela detalle de la foto.
+     Sigue al mouse con retraso (lerp 0,12) en requestAnimationFrame; en móvil no existe.
+     ═══════════════════════════════════════════ */
+  var heroListo = false;
+  var vela = { x: -999, y: -999, tx: -999, ty: -999, r: 0, tr: 0, raf: 0, viva: false };
+  var LERP = 0.12, RADIO = 190;
+  var luzVela = $('.candle-light');
+
+  function tickVela() {
+    vela.x += (vela.tx - vela.x) * LERP; vela.y += (vela.ty - vela.y) * LERP; vela.r += (vela.tr - vela.r) * LERP;
+    veil.style.setProperty('--mx', vela.x + 'px'); veil.style.setProperty('--my', vela.y + 'px'); veil.style.setProperty('--r', Math.max(0, vela.r) + 'px');
+    luzVela.style.transform = 'translate3d(' + (vela.x - 220) + 'px,' + (vela.y - 220) + 'px,0)';
+    var quieto = Math.abs(vela.tx - vela.x) < 0.2 && Math.abs(vela.ty - vela.y) < 0.2 && Math.abs(vela.tr - vela.r) < 0.2;
+    vela.raf = quieto ? 0 : requestAnimationFrame(tickVela);              // se duerme cuando alcanza al cursor
+  }
+  function moverVela() { if (!vela.raf) vela.raf = requestAnimationFrame(tickVela); }
+  function apagarVela() {
+    if (!vela.viva) return;
+    vela.viva = false; vela.tr = 0; scene.classList.remove('is-candle'); moverVela();
+  }
+
+  if (puedeParallax) {
+    html.classList.add('candle-cursor');
+    scene.addEventListener('mousemove', function (ev) {
+      if (!heroListo) return;
+      var b = scene.getBoundingClientRect();
+      vela.tx = ev.clientX - b.left; vela.ty = ev.clientY - b.top; vela.tr = RADIO;
+      if (!vela.viva) { vela.viva = true; vela.x = vela.tx; vela.y = vela.ty; scene.classList.add('is-candle'); }
+      moverVela();
+    });
+    scene.addEventListener('mouseleave', apagarVela);
+  }
+
+  /* ═══════════════════════════════════════════
      🎬 FASE 0 · PRELOADER (máx. 1 s) — solo un velo de opacidad
      El logo del Hero se "escribe" por encima del velo y se queda ahí.
      ═══════════════════════════════════════════ */
@@ -166,7 +222,7 @@
   // destinos del logo/texto y de los botones: el centro de la pantalla, apilados
   function destinos() {
     var cw = scene.clientWidth, ch = scene.clientHeight;
-    var hC = copy.offsetHeight, hK = ctas.offsetHeight, hueco = esMovil() ? 22 : 30;
+    var hC = copy.offsetHeight + support.offsetHeight + 18, hK = ctas.offsetHeight, hueco = esMovil() ? 22 : 30;   // + la frase de apoyo (sale del flujo)
     var arriba = (ch - (hC + hueco + hK)) / 2 + 10;
     return {
       cx: cw / 2 - (copy.offsetLeft + copy.offsetWidth / 2),
@@ -188,6 +244,8 @@
         pin: true, anticipatePin: 1, scrub: 1, invalidateOnRefresh: true,
         onRefresh: function () { medir(); dibujar(); },
         onUpdate: function (self) {
+          heroListo = self.progress > 0.8;                                                               // 🕯️ el cursor de vela solo vive en el Hero final
+          if (!heroListo) apagarVela();
           if (self.progress > 0.97) { headerLogoTween.play(); } else { headerLogoTween.reverse(); }   // 🏷️ el logo pequeño del header aparece solo al terminar
           header.classList.toggle('is-solid', self.scroll() > self.end + 8);                            // azul noche después del Hero
         }
@@ -210,9 +268,13 @@
     tl.fromTo(salon, { scale: 1.12 }, { scale: 1, duration: 0.45 }, 0.55);
     // 5) velo azul noche suave (45 %) para que el texto se lea sobre el salón
     tl.to(veil, { opacity: 1, duration: 0.55 }, 0.25);
+    // 5b) la frase de apoyo aparece cuando el logo ya casi está centrado
+    tl.to(support, { opacity: 1, duration: 0.2 }, 0.68);
     // 6) Skip desaparece al final
     tl.to(skip, { autoAlpha: 0, duration: 0.04 }, 0.96);
 
+    construirHistoria();       // 📖 va justo después del pin del Hero (el orden de creación importa para los pins)
+    if (window.PYV_menu) window.PYV_menu.init({ reduceMotion: reduceMotion, esMovil: esMovil });   // 🍷 la carta (js/menu.js)
     prepararAviso();
     prepararHeader();
     ScrollTrigger.refresh();
@@ -237,8 +299,8 @@
   function prepararHeader() {
     ScrollTrigger.create({
       start: function () { return st.end + 140; }, end: 'max',
-      onUpdate: function (self) { if (!html.classList.contains('menu-open')) header.classList.toggle('is-hidden', self.direction === 1); },
-      onLeaveBack: function () { header.classList.remove('is-hidden'); }
+      onUpdate: function (self) { if (!html.classList.contains('menu-open')) { header.classList.toggle('is-hidden', self.direction === 1); html.classList.toggle('hdr-off', self.direction === 1); } },
+      onLeaveBack: function () { header.classList.remove('is-hidden'); html.classList.remove('hdr-off'); }
     });
     ['story', 'menu'].forEach(function (id) {
       ScrollTrigger.create({
@@ -248,6 +310,62 @@
           if (a) a.classList.toggle('is-active', self.isActive);
         }
       });
+    });
+  }
+
+  /* ═══════════════════════════════════════════
+     📖 SECCIÓN 2 · LA HISTORIA / EL LUGAR
+     ═══════════════════════════════════════════ */
+  function construirHistoria() {
+    if (reduceMotion) return;                                     // sin movimiento: todo se ve ya en su estado final
+
+    /* Momento 1 · "Pan y vino": los trazos se dibujan con el scroll (stroke-dashoffset) */
+    var m1 = $('.m1'), breadG = $('.m1-bread'), wineG = $('.m1-wine');
+    var draws = function (g) { return g.querySelectorAll('.draw'); };
+    var tl1 = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: m1, start: 'top top', end: '+=' + Math.round(window.innerHeight * 1.5), pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true }
+    });
+    gsap.set(draws(breadG), { strokeDashoffset: 1 });
+    gsap.set(draws(wineG), { strokeDashoffset: 1 });
+    gsap.set(breadG, { x: -340 }); gsap.set(wineG, { x: 340 });
+    gsap.set('.m1-glow', { opacity: 0 });
+    gsap.set('.wine', { attr: { y: 346, height: 2 } });
+    gsap.set('.m1-text', { opacity: 0, y: 24 });
+    // el pan entra por la izquierda y la botella con la copa por la derecha; los trazos se dibujan mientras avanzan y se encuentran en el centro
+    tl1.to(breadG, { x: 0, duration: 0.55, ease: 'power2.out' }, 0)
+       .to(draws(breadG), { strokeDashoffset: 0, duration: 0.5, stagger: 0.05 }, 0)
+       .to(wineG, { x: 0, duration: 0.55, ease: 'power2.out' }, 0)
+       .to(draws(wineG), { strokeDashoffset: 0, duration: 0.5, stagger: 0.05 }, 0)
+       // el vino rojo se enciende en la copa
+       .to('.wine', { attr: { y: 268, height: 80 }, duration: 0.25 }, 0.68)
+       .to('.m1-glow', { opacity: 1, duration: 0.25 }, 0.7)
+       .to('.m1-text', { opacity: 1, y: 0, duration: 0.2 }, 0.82)
+       .to({}, { duration: 0.12 });                                // pausa final: se queda un instante antes de soltar
+
+    /* Momento 2 · El lugar: tres fotos con parallax de distinta velocidad */
+    var movil = esMovil(), grid = $('.m2-grid');
+    gsap.utils.toArray('.ph').forEach(function (fig) {
+      var viaje = parseFloat(fig.dataset.travel) * (movil ? 0.45 : 1);
+      gsap.fromTo(fig, { y: viaje / 2 }, { y: -viaje / 2, ease: 'none', scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo(fig.querySelector('.ph-frame > img'), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    // cita flotante sobre el salón
+    gsap.fromTo('.floating-quote', { opacity: 0, y: 28 }, { opacity: 1, y: 0, ease: 'power2.out', scrollTrigger: { trigger: '.ph--salon', start: 'top 55%', end: 'top 20%', scrub: true } });
+
+    // patio: de atardecer a noche; las luces se encienden en la segunda mitad
+    var patio = $('.ph--patio');
+    var tp = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: patio, start: 'top 85%', end: 'bottom 40%', scrub: true } });
+    tp.fromTo(patio, { '--b': 1.18, '--s': 0.62, '--c': 0.78, '--dusk': 1, '--night': 0 }, { '--b': 0.88, '--s': 1, '--c': 1, '--dusk': 0, '--night': 0.45, duration: 1 }, 0)
+      .fromTo(patio, { '--lights': 0 }, { '--lights': 1, duration: 0.5 }, 0.5);
+
+    /* Franja de textil: se teje una sola vez, de izquierda a derecha (seis hilos con retraso) */
+    var hilos = gsap.utils.toArray('.textile i');
+    gsap.set(hilos, { clipPath: 'inset(0 100% 0 0)' });
+    ScrollTrigger.create({
+      trigger: '.textile', start: 'top 94%', once: true,
+      onEnter: function () { gsap.to(hilos, { clipPath: 'inset(0 0% 0 0)', duration: 1.8, ease: 'power2.inOut', stagger: 0.12 }); }
     });
   }
 

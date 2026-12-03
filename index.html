@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- 🔎 Datos estructurados para Google (añade la dirección exacta cuando la tengas) -->
@@ -40,6 +40,9 @@
     #preloader,#skip,.scroll-hint{display:none!important}
     html.is-loading{overflow:auto!important}
     .hero-logo{--p:130!important}
+    .support{opacity:1!important}
+    .salon,.veil{opacity:1}
+    .textile i{clip-path:none}
     .arch-layer{clip-path:inset(14% 6% 14% 54% round 220px 220px 0 0)}
   </style></noscript>
 </head>
@@ -101,8 +104,20 @@
           <div class="door-lights"></div>
         </div>
         <div class="door-glow"></div>
-        <img class="salon" src="img/salon.webp" alt="" width="2011" height="1273" loading="eager" fetchpriority="low" decoding="async">
+        <!-- 🕯️ Salón: Ken Burns (1,05 → 1,12 en 30 s) + halos de vela que titilan (todo CSS, sin vídeo) -->
+        <div class="salon">
+          <div class="salon-kb">
+            <img class="salon-img" src="img/salon.webp" alt="" width="2011" height="1273" loading="eager" fetchpriority="low" decoding="async">
+            <!-- 📍 x e y en % de la foto · s = tamaño en % del ancho · d = ritmo del parpadeo (s) -->
+            <i class="halo" data-x="14.5" data-y="46" data-s="34" style="--d:4.6s"></i>
+            <i class="halo" data-x="25.7" data-y="46.5" data-s="20" style="--d:5.8s;--delay:-1.7s"></i>
+            <i class="halo" data-x="80.6" data-y="47" data-s="22" style="--d:5.2s;--delay:-3.1s"></i>
+            <i class="halo" data-x="55" data-y="33" data-s="16" style="--d:6.4s;--delay:-.8s"></i>
+          </div>
+        </div>
         <div class="veil"></div>
+        <!-- 🕯️ Cursor de vela (solo escritorio con mouse): luz que sigue al cursor con retraso -->
+        <div class="candle-light" aria-hidden="true"><i></i></div>
       </div>
       <!-- línea dorada fina del arco (se dibuja con clip-path, la crea main.js) -->
       <div class="arch-ring" aria-hidden="true"></div>
@@ -111,11 +126,17 @@
       <div class="arch-slot" aria-hidden="true"></div>
 
       <div class="copy">
-        <div class="logo-wrap">
-          <h1><img class="hero-logo" src="img/logo-script.webp" alt="Pan y Vino" width="957" height="660" fetchpriority="high"></h1>
-          <div class="pre-line"><span></span></div>
-        </div>
-        <p class="tagline">Peruvian wine bar in Tallinn</p>
+        <!-- H1 = "Pan y Vino — Peruvian wine bar in Tallinn" (logo + texto visible) -->
+        <h1>
+          <span class="logo-wrap">
+            <img class="hero-logo" src="img/logo-script.webp" alt="Pan y Vino" width="957" height="660" fetchpriority="high">
+            <span class="pre-line"><span></span></span>
+          </span>
+          <span class="sr-only"> — </span>
+          <span class="tagline">Peruvian wine bar in Tallinn</span>
+        </h1>
+        <!-- ✏️ PLACEHOLDER: validar la frase con el dueño -->
+        <p class="support">Good wine, honest food, and a table that&rsquo;s always waiting.</p>
       </div>
 
       <div class="ctas">
@@ -126,10 +147,13 @@
       <!-- 💧 Indicador Scroll (gota de vino): visible desde el principio -->
       <div class="scroll-hint" aria-hidden="true">
         <span class="scroll-hint__text">Scroll</span>
-        <svg class="wine-drop" viewBox="0 0 20 28" width="14" height="20">
-          <path d="M10 1 C10 1 2 11 2 18 a8 8 0 0 0 16 0 C18 11 10 1 10 1 Z" fill="#E0394D"/>
-          <path d="M6.2 17 a4 4 0 0 0 3 4.4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
+        <span class="scroll-hint__track">
+          <span class="scroll-hint__line"></span>
+          <svg class="wine-drop" viewBox="0 0 20 28" width="14" height="20">
+            <path d="M10 1 C10 1 2 11 2 18 a8 8 0 0 0 16 0 C18 11 10 1 10 1 Z" fill="#E0394D"/>
+            <path d="M6.2 17 a4 4 0 0 0 3 4.4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
       </div>
 
       <button id="skip" type="button">Skip intro</button>
@@ -138,14 +162,154 @@
     <!-- ═══════════════════════════════════════════
          📖 SECCIONES SIGUIENTES (provisionales)
          ═══════════════════════════════════════════ -->
-    <section id="story" class="block">
-      <h2>Our story</h2>
-      <p>Behind the green door at number 34, Pan y Vino pours wine and serves Peruvian flavours in a stone-walled hall lit by candles.</p>
+    <!-- ═══════════════════════════════════════════
+         📖 SECCIÓN 2 · LA HISTORIA / EL LUGAR (3 momentos de scroll)
+         ═══════════════════════════════════════════ -->
+    <section id="story" class="story" aria-labelledby="story-title">
+      <h2 id="story-title" class="sr-only">Our story</h2>
+
+      <!-- Momento 1 · "Pan y vino": los dibujos de la carta se trazan con el scroll -->
+      <div class="m1">
+        <svg class="m1-art" viewBox="110 20 650 470" role="img" aria-label="A loaf of bread and a bottle of red wine with a glass">
+          <defs>
+            <radialGradient id="m1-glow-g" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#E0394D" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#E0394D" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="m1-bowl"><path d="M649 236 C649 296 663 337 690 343 C717 337 731 296 731 236 Z"/></clipPath>
+          </defs>
+          <circle class="m1-glow" cx="690" cy="300" r="150" fill="url(#m1-glow-g)"/>
+
+          <!-- 🍞 el pan (entra desde la izquierda) -->
+          <g class="m1-bread" fill="none" stroke="#FFF4DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path class="draw" pathLength="1" d="M150 360 C140 310 220 270 330 262 C430 255 500 285 505 335 C510 385 420 425 320 430 C220 434 155 410 150 360 Z"/>
+            <path class="draw" pathLength="1" d="M160 376 C200 406 300 420 400 411 C450 405 490 385 503 345"/>
+            <path class="draw" pathLength="1" stroke="#FFBD59" d="M235 300 C255 312 262 330 258 346"/>
+            <path class="draw" pathLength="1" stroke="#FFBD59" d="M295 288 C318 300 326 322 322 340"/>
+            <path class="draw" pathLength="1" stroke="#FFBD59" d="M360 284 C382 296 390 318 386 336"/>
+            <path class="draw" pathLength="1" stroke-width="2" d="M205 372 l9 3 M250 388 l9 2 M310 396 l9 1 M372 388 l9 -1 M425 372 l8 -3"/>
+            <!-- ramita -->
+            <path class="draw" pathLength="1" d="M452 268 C470 246 486 232 508 220 M470 247 C460 237 462 226 470 220 C478 228 478 238 470 247 Z M490 233 C498 223 508 223 514 229 C508 239 498 241 490 233 Z"/>
+          </g>
+
+          <!-- 🍷 botella y copa (entran desde la derecha) -->
+          <g class="m1-wine" fill="none" stroke="#FFF4DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path class="draw" pathLength="1" d="M562 72 V60 H584 V72 C584 122 584 152 606 202 C614 217 614 237 614 252 V440 C614 450 606 456 596 456 H550 C540 456 532 450 532 440 V252 C532 237 532 217 540 202 C562 152 562 122 562 72 Z"/>
+            <path class="draw" pathLength="1" d="M557 60 H589"/>
+            <path class="draw" pathLength="1" stroke-width="2" d="M547 262 V430"/>
+            <!-- copa -->
+            <path class="draw" pathLength="1" d="M649 236 C649 296 663 337 690 343 C717 337 731 296 731 236"/>
+            <path class="draw" pathLength="1" d="M649 236 C661 230 719 230 731 236 C719 242 661 242 649 236 Z"/>
+            <path class="draw" pathLength="1" d="M690 343 V446"/>
+            <path class="draw" pathLength="1" d="M656 453 C676 443 704 443 724 453 C704 463 676 463 656 453 Z"/>
+            <g clip-path="url(#m1-bowl)"><rect class="wine" x="640" y="268" width="100" height="80" fill="#B3262E" stroke="none"/></g>
+          </g>
+        </svg>
+
+        <!-- ✏️ PLACEHOLDER: validar con el dueño -->
+        <p class="m1-text">
+          <span class="m1-text__lead">Bread to share, wine to linger over.</span>
+          <span class="m1-text__sub">A little piece of Peru in the heart of Tallinn.</span>
+        </p>
+      </div>
+
+      <!-- Momento 2 · El lugar: mosaico de 3 fotos con parallax -->
+      <div class="m2">
+        <div class="m2-grid">
+
+          <figure class="ph ph--salon" data-travel="40">
+            <div class="ph-frame">
+              <img src="img/salon.webp" alt="The stone-walled hall with wooden beams, red candles and blue windows" width="2011" height="1273" loading="lazy" decoding="async">
+              <blockquote class="floating-quote"><p>There&rsquo;s always time for a glass of wine.</p></blockquote>
+            </div>
+            <figcaption>Hall</figcaption>
+          </figure>
+
+          <figure class="ph ph--entrada" data-travel="150">
+            <div class="ph-frame"><img src="img/puerta.webp" alt="The entrance at number 34 under an arch of flowers and string lights" width="1414" height="1596" loading="lazy" decoding="async"></div>
+            <figcaption>Entrance</figcaption>
+          </figure>
+
+          <figure class="ph ph--patio" data-travel="90">
+            <div class="ph-frame">
+              <img class="patio-base" src="img/terraza.webp" alt="The garland-lit patio under the trees" width="1885" height="1203" loading="lazy" decoding="async">
+              <img class="patio-lights" src="img/terraza.webp" alt="" aria-hidden="true" width="1885" height="1203" loading="lazy" decoding="async">
+              <span class="patio-dusk" aria-hidden="true"></span>
+              <span class="patio-night" aria-hidden="true"></span>
+            </div>
+            <figcaption>Patio</figcaption>
+          </figure>
+
+        </div>
+      </div>
+
+      <!-- Momento 3 · La persona detrás
+           ✏️ DATO PENDIENTE: nombre del dueño, de dónde es en Perú y por qué abrió Pan y Vino.
+           Mientras tanto queda solo esta línea sobre eventos y noches de vino (a confirmar con el cliente). -->
+      <div class="m3">
+        <p class="m3-line">Wine nights, little events and good company around the table &mdash; ask us what&rsquo;s on this week.</p>
+        <!-- 🧩 VERSIÓN COMPLETA (activar cuando haya datos y foto, img/dueno.webp):
+        <div class="m3-full">
+          <figure class="ph-frame"><img src="img/dueno.webp" alt="NOMBRE, owner of Pan y Vino" width="1200" height="1500" loading="lazy"></figure>
+          <div class="m3-copy">
+            <p class="m3-name">NOMBRE · de CIUDAD, Perú</p>
+            <p>2–3 líneas: por qué abrió Pan y Vino.</p>
+          </div>
+        </div>
+        -->
+      </div>
+
+      <!-- 🧵 Franja de textil andino (24 px): se teje de izquierda a derecha una sola vez -->
+      <div class="textile" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
     </section>
 
-    <section id="menu" class="block block--alt">
-      <h2>Menu &amp; pairings</h2>
-      <p>Tapas, grilled dishes, traditional Peruvian ceviche and a daily special. The full menu arrives in the next section.</p>
+    <!-- ═══════════════════════════════════════════
+         🍷 SECCIÓN 3 · LA CARTA & MARIDAJES
+         Papel crema con franjas mostaza. El contenido sale de data/menu.json (js/menu.js lo pinta).
+         ═══════════════════════════════════════════ -->
+    <section id="menu" class="carta" aria-labelledby="carta-title">
+      <div class="carta-paper">
+        <div class="paper-band" aria-hidden="true"></div>
+
+        <header class="carta-head">
+          <h2 id="carta-title">Menu <span>&amp;</span> pairings</h2>
+          <p>Every dish with a glass in mind.</p>
+        </header>
+
+        <div class="carta-body">
+
+          <!-- 🍷 Copa fija (sticky): el vino sube mientras se baja por las categorías -->
+          <aside class="carta-glass" aria-hidden="true">
+            <div class="glass">
+              <svg class="glass-fill" viewBox="0 0 200 520" preserveAspectRatio="xMidYMax meet">
+                <path d="M40 40 C34 150 56 235 100 246 C144 235 166 150 160 40 Z" fill="#8E1B2B"/>
+                <path d="M40 40 C34 150 56 235 100 246 C144 235 166 150 160 40 Z" fill="url(#glass-shine)"/>
+                <defs><linearGradient id="glass-shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+              </svg>
+              <svg class="glass-line" viewBox="0 0 200 520" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#12263F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M40 40 C34 150 56 235 100 246 C144 235 166 150 160 40"/>
+                <path d="M40 40 C60 32 140 32 160 40 C140 48 60 48 40 40 Z"/>
+                <path d="M100 246 V452"/>
+                <path d="M54 468 C80 452 120 452 146 468 C120 484 80 484 54 468 Z"/>
+                <path d="M58 90 C56 130 64 170 82 196" stroke-width="2" opacity=".35"/>
+              </svg>
+            </div>
+            <p class="glass-label"><span id="glass-cat">Tapas &amp; Snacks</span></p>
+          </aside>
+
+          <div class="carta-main">
+            <p class="legend" id="legend" aria-hidden="true"></p>
+            <div id="carta-cats" class="carta-cats">
+              <p class="carta-loading">Loading the menu&hellip;</p>
+              <noscript><p class="carta-loading">Please enable JavaScript to see the menu, or ask us at the bar.</p></noscript>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-band paper-band--end" aria-hidden="true"></div>
+      </div>
     </section>
 
   </main>
@@ -153,6 +317,7 @@
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/ScrollToPlugin.min.js"></script>
+  <script src="js/menu.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
