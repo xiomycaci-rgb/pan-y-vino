@@ -82,3 +82,6 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 
 ## v9 · Cerebro del chatbot
 - Bilingüe EN/ES (detección por palabras): saludos, maridaje (botón "Explore the Menu ↓" → #menu), horarios, catas, reservas y respaldo elegante (botón "Reserve a table →"). Textos en el objeto `R` de js/chat.js. Chips en una sola fila con scroll horizontal suave.
+
+## v10 · Chatbot: chips 2×2 y botones
+- Chips en 2 filas (2+2). "Book a table now" y las palabras book/reserve/mesa/reservar cierran el chat y abren el drawer. Botón rojo "Reserve a table →" en catas, saludos y respaldo; "Explore the Menu ↓" (scroll suave a #menu) en menú/maridaje.

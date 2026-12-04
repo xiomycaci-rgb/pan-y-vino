@@ -22,7 +22,7 @@
       pairing: 'Nuestro favorito de la casa: ceviche peruano tradicional con un Sauvignon Blanc fresco, o tequeños peruanos con un Malbec sudamericano con carácter.',
       greet: '¡Hola! Qué alegría tenerte aquí. ¿Quieres reservar una mesa a la luz de las velas, ver el horario de esta noche o explorar nuestros platos peruanos y vinos?',
       fallback: '¡Me encantaría ayudarte! Pregúntame por nuestro horario, la carta peruana, las catas de vino o reserva tu mesa aquí abajo — o escríbele a Tony en Instagram @panyvino_tallinn.',
-      aGroup: 'Reservar para un grupo →', aOpen: 'Abrir panel de reservas →', aMenu: 'Ver la carta ↓', aRes: 'Reservar mesa →'
+      aGroup: 'Reservar para un grupo →', aOpen: 'Abrir panel de reservas →', aMenu: 'Explore the Menu ↓', aRes: 'Reserve a table →'
     }
   };
   var CHIPS = [
@@ -77,10 +77,8 @@
     log.appendChild(dots); scroll();
     setTimeout(function () {
       dots.remove(); say(T[key], 'bot');
-      if (key === 'tasting') action(T.aGroup);
-      if (key === 'bookBtn') action(T.aOpen);
-      if (key === 'pairing') action(T.aMenu, goMenu);
-      if (key === 'fallback') action(T.aRes);
+      if (key === 'tasting' || key === 'greet' || key === 'fallback') action(T.aRes);
+      if (key === 'pairing' || key === 'menu') action(T.aMenu, goMenu);
       busy = false;
       if (key === 'book') setTimeout(function () { closeChat(false); openReserve(); }, 700);
     }, TYPING_MS);
@@ -88,7 +86,7 @@
   function isES(q) { return /[¿¡áéíóúñ]/.test(q) || /\b(hola|buenas|buenos|horarios?|carta|reservar?|reserva|mesa|comer|vino|vinos|hambre|recomienda\w*|d[oó]nde|qu[eé]|c[oó]mo|cata|catas|abren|abierto|gracias|quiero|tienen)\b/.test(q); }
   function detect(raw) {
     var q = raw.toLowerCase(), lang = isES(q) ? 'es' : 'en', key;
-    if (/\b(book|reserv\w*|table|mesa|booking)\b/.test(q)) key = 'bookBtn';
+    if (/\b(book|reserv\w*|table|mesa|booking)\b/.test(q)) key = 'book';
     else if (/\b(hours?|open|opening|close|closed|address|where|location|pikk|horarios?|abren|abierto|direcci[oó]n|d[oó]nde)\b/.test(q)) key = 'hours';
     else if (/\b(tastings?|private|group|courtyard|patio|events?|cata|catas|privad\w+|grupo)\b/.test(q)) key = 'tasting';
     else if (/\b(recommend\w*|wines?|vinos?|ceviche|hungry|eat|comer|hambre|recomienda\w*|tequeños|pair\w*|marida\w*)\b/.test(q)) key = 'pairing';
