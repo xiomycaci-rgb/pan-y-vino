@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Peruvian Terminal · Sección 2 · Cabecera
+   Barra fija: 72 px en ordenador, 60 px en móvil, negro al 90 %, greca de 4 px abajo.
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(18, 18, 18, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Paso 3: al bajar más de 80 px se oculta en 0,3 s; al subir 1 px vuelve en 0,3 s */
+.site-header.is-hidden { transform: translateY(-100%); }
+
+/* Paso 1: baja desde fuera de pantalla en 0,5 s (entrada suave) cuando termina la intro */
+.js:not(.intro-reveal) .site-header { transform: translateY(-100%); }
+.intro-reveal .site-header { animation: hdr-in 0.5s var(--ease-soft) backwards; }
+@keyframes hdr-in { from { transform: translateY(-100%); } }
+
+.site-header__greca {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  width: min(1440px, 100%);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+
+/* ---------- Logo + insignia de estado ---------- */
+.brand {
+  display: flex;
+  flex: none;
+  text-decoration: none;
+  --lh: 54px;
+}
+@media (max-width: 1099px) { .brand { --lh: 42px; } }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  color: var(--hueso);
+}
+.status[hidden] { display: none; }
+
+.status__dot {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot, var(--terracota));
+}
+.status[data-state="open"]   { --dot: var(--verde); }
+.status[data-state="soon"]   { --dot: var(--dorado); }
+.status[data-state="closed"] { --dot: var(--terracota); }
+
+/* Paso 2: solo late cuando está abierto — un anillo nace del punto, crece de 1 a 1,6 y se desvanece, cada 2 s */
+.status[data-state="open"] .status__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--dot);
+  animation: status-ring 2s ease-out infinite;
+}
+@keyframes status-ring {
+  from { transform: scale(1);   opacity: 0.9; }
+  to   { transform: scale(1.6); opacity: 0; }
+}
+
+/* ---------- Enlaces (línea dorada de 3 px que se dibuja de izquierda a derecha en 0,25 s) ---------- */
+.link-draw {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-weight: 600;
+  font-size: 0.975rem;
+  letter-spacing: 0.02em;
+  color: var(--hueso);
+  text-decoration: none;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: var(--dorado);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.25s var(--ease-soft);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.site-nav { margin-left: auto; }
+.site-nav ul { display: flex; gap: clamp(1.25rem, 2.4vw, 2.25rem); }
+
+/* ---------- Selector de idioma: EN · ET · RU · ES ---------- */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}
+.lang__sep { color: rgba(244, 239, 230, 0.35); }
+
+.lang__opt {
+  display: inline-flex;
+  padding: 0.35rem 0.1rem;
+  color: rgba(244, 239, 230, 0.72);
+  text-decoration: none;
+  perspective: 200px;
+}
+.lang__opt:hover { color: var(--crema); }
+.lang__opt[aria-current="true"] { color: var(--crema); }
+.lang__opt.is-soon {
+  color: rgba(244, 239, 230, 0.38);
+  cursor: not-allowed;
+}
+.lang__opt .fl { display: inline-block; }
+
+/* Al elegir: las letras giran como en el panel de salidas durante 0,25 s */
+.lang__opt.is-flipping .fl {
+  animation: fl-flip 0.25s linear calc(var(--i) * 0.03s) both;
+}
+@keyframes fl-flip {
+  from { transform: rotateX(0deg); }
+  to   { transform: rotateX(360deg); }
+}
+
+/* ---------- Botón del pase (boleto con muescas) ---------- */
+.pass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--crema);
+  background: var(--terracota);
+  text-decoration: none;
+  -webkit-mask:
+    radial-gradient(circle 5px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 5px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 5px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 5px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.pass:hover { background: var(--crema); color: var(--negro); }
+.pass:focus-visible { outline-offset: 5px; }
+
+/* ---------- Móvil: icono de menú + panel terracota ---------- */
+.burger {
+  display: none;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  color: var(--crema);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.burger__bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease-soft), top 0.3s var(--ease-soft);
+}
+.burger__bar:nth-child(1) { top: 15px; }
+.burger__bar:nth-child(2) { top: 26px; }
+.menu-open .burger__bar:nth-child(1) { top: 20.5px; transform: rotate(45deg); }
+.menu-open .burger__bar:nth-child(2) { top: 20.5px; transform: rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .site-nav,
+  .site-header .lang,
+  .site-header .pass { display: none; }
+  .burger { display: block; }
+
+  .status { max-width: 46vw; font-size: 0.75rem; line-height: 1.15; }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: calc(var(--header-h) + 2.5rem) 1.5rem 2.5rem;
+    overflow-y: auto;
+    background: var(--terracota);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.4s var(--ease-soft), visibility 0s linear 0.4s;
+  }
+  .menu-open .mobile-menu {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.4s var(--ease-soft), visibility 0s;
+  }
+  .menu-open .site-header { background: var(--terracota); }
+  .menu-open { overflow: hidden; }
+
+  .mobile-menu__links { display: grid; gap: 0.35rem; }
+  .mobile-menu__links a {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1.15;
+    color: var(--crema);
+    text-decoration: none;
+  }
+  .mobile-menu__links a:focus-visible { outline-color: var(--crema); }
+
+  /* Los tres enlaces entran uno tras otro con 0,06 s de diferencia */
+  .menu-open .mobile-menu__links li {
+    animation: mm-in 0.4s var(--ease-soft) calc(0.22s + var(--i) * 0.06s) backwards;
+  }
+  .menu-open .mobile-menu__tail {
+    animation: mm-in 0.4s var(--ease-soft) 0.45s backwards;
+  }
+  @keyframes mm-in {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+
+  .mobile-menu__tail {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+    margin-top: auto;
+  }
+  .mobile-menu .lang { font-size: 1rem; }
+  .mobile-menu .lang__opt { color: rgba(254, 230, 155, 0.78); padding: 0.6rem 0.15rem; }
+  .mobile-menu .lang__opt[aria-current="true"],
+  .mobile-menu .lang__opt:hover { color: var(--crema); }
+  .mobile-menu .lang__opt.is-soon { color: rgba(254, 230, 155, 0.45); }
+  .mobile-menu .lang__sep { color: rgba(254, 230, 155, 0.45); }
+  .mobile-menu .pass { background: var(--crema); color: var(--negro); }
+  .mobile-menu .pass:focus-visible { outline-color: var(--crema); }
+}
+
+/* ---------- Sin movimiento: cabecera fija, sin ocultarse, el punto no late ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header.is-hidden,
+  .js:not(.intro-reveal) .site-header { transform: none; transition: none; animation: none; }
+  .intro-reveal .site-header { animation: none; }
+  .status[data-state="open"] .status__dot::after { animation: none; display: none; }
+  .link-draw::after { transition: none; }
+  .mobile-menu { transition: none !important; }
+  .menu-open .mobile-menu__links li,
+  .menu-open .mobile-menu__tail { animation: none; }
+  .burger__bar { transition: none; }
+  .lang__opt.is-flipping .fl { animation: none; }
+}

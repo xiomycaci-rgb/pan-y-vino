@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Peruvian Terminal · extras globales
+   Sección 9 pie de página · G2 progreso · G3 separadores · G4 revelado · G5 pasaporte · G7 sonido · G8 huevo
+   Colores: negro #12100E · terracota #A62C18 · crema dorado #F3D878 · hueso #FAF6F0 · arena #A89F94
+   ========================================================================== */
+:root { --x-bg: #12100e; --x-red: #a62c18; --x-cream: #f3d878; --x-bone: #faf6f0; --x-sand: #a89f94; }
+
+/* ---------- G2 · Barra de progreso de greca (línea dorada de 4 px en el borde inferior de la cabecera) ---------- */
+.progress {
+  position: fixed; left: 0; right: 0; top: calc(var(--header-h) - 4px); height: 4px; z-index: 101;
+  background: var(--x-cream); transform-origin: left center; transform: scaleX(var(--p, 0));
+  transition: top 0.3s ease, opacity 0.3s ease; pointer-events: none; will-change: transform;
+}
+html:has(.site-header.is-hidden) .progress { top: 0; }
+.js:not(.intro-reveal) .progress { opacity: 0; }
+
+/* ---------- G3 · Separadores de greca de 48 px entre secciones ---------- */
+.greca-div {
+  height: 48px; background-color: var(--x-bg); background-repeat: repeat-x; background-position: center; background-size: 96px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cpath d='M0 42H12V24H36V6H60V24H84V42H96' fill='none' stroke='%23a62c18' stroke-width='10'/%3E%3C/svg%3E");
+}
+
+/* ---------- G4 · Revelado de títulos y párrafos ---------- */
+html.js [data-rv]:not(.is-seen) { opacity: 0; transform: translateY(18px); }
+[data-rv] { transition: opacity 0.6s var(--ease-soft-in) calc(var(--d, 0s)), transform 0.6s var(--ease-soft-in) calc(var(--d, 0s)); }
+
+/* ---------- Sección 9 · Pie de página ---------- */
+.ft { position: relative; background: var(--x-bg); color: var(--x-bone); }
+.ft__band {
+  height: 120px; background-repeat: repeat-x; background-position: center bottom; background-size: 240px 120px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cpath d='M0 108H30V60H90V12H150V60H210V108H240' fill='none' stroke='%23a62c18' stroke-width='30'/%3E%3C/svg%3E");
+}
+.ft__inner { max-width: 1100px; margin: 0 auto; padding: clamp(2rem, 5vw, 3.5rem) 20px 2rem; display: grid; gap: 1.1rem; justify-items: center; text-align: center; }
+.ft__motto { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: var(--x-cream); font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.05; max-width: 22ch; }
+.ft__info { margin: 0; color: var(--x-sand); font-size: 1.05rem; }
+.ft__legal ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.6rem; }
+.ft__legal a { color: var(--x-bone); text-underline-offset: 0.25em; font-size: 0.95rem; }
+.ft__legal a:hover { color: var(--x-cream); }
+.ft__row { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; padding-top: 1.4rem; border-top: 1px solid rgba(168, 159, 148, 0.25); }
+.ft__copy { margin: 0; color: var(--x-sand); font-size: 0.95rem; }
+.ft__top { min-height: 46px; padding-inline: 1.4rem; font-size: 1rem; }
+.ft__top span { margin-right: 0.5em; }
+
+/* ---------- G7 · Botón de sonido ---------- */
+.snd { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: rgba(244, 239, 230, 0.72); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.snd svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.snd__spk { fill: currentColor; }
+.snd:hover { color: var(--x-cream); background: rgba(243, 216, 120, 0.1); }
+.snd.is-on { color: var(--x-cream); }
+.snd .snd__w { display: none; } .snd.is-on .snd__w { display: inline; } .snd.is-on .snd__x { display: none; }
+.mobile-menu .snd { width: 44px; height: 44px; }
+
+/* ---------- G5 · Pasaporte de sellos ---------- */
+.pp { position: fixed; left: 16px; bottom: 16px; z-index: 85; }
+.js:not(.intro-reveal) .pp { display: none; }
+.pp.is-hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+.pp { transition: opacity 0.3s ease, transform 0.3s ease; }
+.pp__pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; cursor: pointer;
+  background: var(--x-bg); color: var(--x-cream); border: 2px solid var(--x-cream); font: 600 0.95rem var(--font-body); transition: background-color 0.2s, color 0.2s;
+}
+.pp__pill svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pp__pill:hover, .pp__pill:focus-visible { background: var(--x-cream); color: var(--x-bg); }
+.pp__pill.is-pulse { animation: pp-pulse 0.6s ease; }
+@keyframes pp-pulse { 40% { transform: scale(1.12); } }
+.pp__panel, .pp__toast { position: absolute; left: 0; bottom: calc(100% + 10px); }
+.pp__panel { width: 360px; max-width: calc(100vw - 32px); height: 240px; padding: 16px 18px; overflow: auto; background: #161310; border: 2px solid var(--x-red); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); color: var(--x-bone); display: grid; grid-template-rows: auto auto 1fr; gap: 10px; }
+.pp__panel[hidden] { display: none; }
+.pp__title { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.35rem; color: var(--x-cream); padding-right: 28px; }
+.pp__x { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; border: 0; background: none; color: var(--x-cream); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.pp__slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pp__slot { display: grid; place-items: center; }
+.pp__stamp { display: grid; place-items: center; align-content: center; width: 70px; height: 70px; border-radius: 50%; border: 2px dashed rgba(168, 159, 148, 0.45); color: transparent; text-align: center; font-size: 0.6rem; letter-spacing: 0.06em; line-height: 1.15; }
+.pp__stamp i, .pp__stamp b { font-style: normal; display: block; }
+.pp__stamp b { font-size: 0.55rem; font-weight: 600; }
+.pp__slot.is-on .pp__stamp { border: 3px double var(--x-cream); background: rgba(166, 44, 24, 0.55); color: var(--x-cream); transform: rotate(var(--r, -8deg)); font-weight: 700; }
+.pp__slot.is-new .pp__stamp { animation: pp-stamp 0.5s var(--ease-soft-in) both; }
+@keyframes pp-stamp { 0% { transform: scale(2.4) rotate(-30deg); opacity: 0; } 70% { transform: scale(0.92) rotate(var(--r, -8deg)); opacity: 1; } 100% { transform: scale(1) rotate(var(--r, -8deg)); } }
+.pp__msg { margin: 0; align-self: start; color: var(--x-bone); font-size: 0.95rem; line-height: 1.45; }
+.pp__msg strong { display: block; color: var(--x-cream); font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; }
+.pp__toast { display: none; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 14px; background: var(--x-red); color: var(--x-cream); border: 2px solid var(--x-cream); font-weight: 600; font-size: 0.95rem; }
+.pp__toast.is-on { display: flex; animation: pp-toast 0.4s var(--ease-soft-in) both; }
+.pp__fly { display: inline-grid; place-items: center; min-width: 54px; height: 54px; padding: 0 6px; border: 3px double var(--x-cream); border-radius: 50%; font-size: 0.55rem; font-weight: 700; line-height: 1.15; text-align: center; transform: rotate(-10deg); animation: pp-stamp 0.5s var(--ease-soft-in) both; }
+@keyframes pp-toast { from { opacity: 0; transform: translateY(10px); } }
+/* El Pasaporte (píldora + panel) solo existe en ordenador (≥ 768 px); en móvil no se muestra nunca */
+@media (max-width: 767px) { .pp, .js .pp, .js.intro-reveal .pp { display: none !important; } }
+
+/* El botón flotante del boleto se aparta cuando se ve el pie */
+html.at-footer .bt-fab { opacity: 0 !important; pointer-events: none !important; }
+
+/* ---------- G8 · Huevo de Pascua: 24 ajíes ---------- */
+.egg { position: fixed; inset: 0; z-index: 3000; pointer-events: none; overflow: hidden; }
+.egg__aji { position: absolute; top: -40px; width: 24px; height: 24px; animation: egg-fall 1.4s cubic-bezier(0.4, 0, 0.9, 0.6) both; animation-delay: var(--d, 0s); }
+.egg__aji svg { width: 24px; height: 24px; display: block; transform: rotate(var(--r, 0deg)); }
+@keyframes egg-fall { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(calc(100vh + 60px)) rotate(var(--spin, 360deg)); opacity: 1; } }
+.egg.is-still .egg__aji { top: var(--y, 40%); animation: egg-still 1.4s ease both; animation-delay: 0s; }
+@keyframes egg-still { 0%, 100% { opacity: 0; } 25%, 70% { opacity: 1; } }
+
+/* ---------- Sin movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-rv], .progress, .pp, .pp__pill { transition: none !important; }
+  html.js [data-rv]:not(.is-seen) { opacity: 1; transform: none; }
+  .pp__slot.is-new .pp__stamp, .pp__fly, .pp__toast.is-on, .pp__pill.is-pulse { animation: none !important; }
+}

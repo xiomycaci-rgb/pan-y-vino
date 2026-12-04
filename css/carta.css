@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Peruvian Terminal · Sección 4 · LA CARTA · PUERTAS DE EMBARQUE
+   - Pestañas ("andenes"): fila centrada en escritorio, carrusel con el dedo en móvil
+   - Tablero negro de filas con texto HTML real; cada fila se despliega como acordeón (300 ms)
+   - Entrada tipo panel de aeropuerto: las filas giran rotateX(-90° → 0) en 0,5 s, 60 ms entre filas
+   Colores exactos de la ficha en las variables --c-* (todo el aspecto se cambia aquí).
+   ========================================================================== */
+
+.carta {
+  --c-yellow: #F3D878;      /* títulos, números, precios, hover */
+  --c-red: #A62C18;         /* pestaña activa, borde del tablero, × */
+  --c-bg: #12100E;          /* fondo de la sección */
+  --c-board: #161310;       /* fondo del tablero */
+  --c-pill: #231E19;        /* pastilla del número */
+  --c-open: #1C1814;        /* interior desplegado */
+  --c-tab: #1E1A16;         /* pestaña inactiva */
+  --c-bone: #FAF6F0;        /* nombres de plato */
+  --c-sand: #A89F94;        /* subtítulo y descripciones */
+  --font-mono: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  position: relative;
+  background: var(--c-bg);
+  color: var(--c-bone);
+  padding: clamp(3.5rem, 8vw, 6rem) 1.25rem clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: var(--hh);
+}
+.carta__wrap { max-width: 1100px; margin: 0 auto; }
+
+/* ---------- Cabecera ---------- */
+.carta__head { text-align: center; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.carta__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6.2vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+  text-wrap: balance;
+}
+.carta__sub {
+  margin: 0.9rem auto 0;
+  max-width: 36rem;
+  color: var(--c-sand);
+  font-size: clamp(0.98rem, 0.9rem + 0.3vw, 1.12rem);
+  line-height: 1.5;
+}
+
+/* ---------- Pestañas (andenes) ---------- */
+.carta__tabs {
+  position: relative;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 2px;                                /* sitio para el foco */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;                       /* sin barra visible */
+  -ms-overflow-style: none;
+}
+.carta__tabs::-webkit-scrollbar { display: none; }
+.carta__tab {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--c-tab);
+  border: 1px solid rgba(243, 216, 120, 0.25);
+  color: var(--c-bone);
+  font-weight: 400;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.carta__tab:hover { border-color: var(--c-yellow); color: var(--c-yellow); }
+.carta__tab[aria-selected="true"],
+.carta__tab[aria-selected="true"]:hover {
+  background: var(--c-red);
+  border: 1px solid var(--c-red);
+  color: var(--c-yellow);
+  font-weight: 700;
+}
+.carta__tab:focus-visible { outline: 2px solid var(--c-yellow); outline-offset: 2px; }
+@media (min-width: 960px) { .carta__tabs { justify-content: center; flex-wrap: wrap; overflow: visible; } }
+
+/* ---------- Tablero ---------- */
+.carta__board {
+  background: var(--c-board);
+  border: 1px solid var(--c-red);
+}
+.carta__gate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  padding: 1.25rem 1.25rem 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--c-bone);
+}
+.carta__gate-no {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: var(--c-yellow);
+  border: 1px solid rgba(243, 216, 120, 0.4);
+  padding: 0.2rem 0.55rem;
+}
+.carta__gate-desc {
+  padding: 0.5rem 1.25rem 1.1rem;
+  max-width: 46rem;
+  color: var(--c-sand);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.rows { border-top: 1px solid rgba(243, 216, 120, 0.14); }
+.row + .row { border-top: 1px solid rgba(243, 216, 120, 0.12); }
+
+/* ---------- Fila cerrada ---------- */
+.row__h { margin: 0; font: inherit; }
+.row__btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 1.35rem;
+  grid-template-areas:
+    "num name  price plus"
+    "num brief price plus";
+  align-items: center;
+  column-gap: 1.1rem;
+  row-gap: 0.15rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.95rem 1.25rem;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.row__btn:hover { background: rgba(243, 216, 120, 0.05); }
+.row__btn:focus-visible { outline: 2px solid var(--c-yellow); outline-offset: -2px; }
+
+.row__num {
+  grid-area: num;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  min-width: 2.7rem;
+  height: 2.2rem;
+  padding: 0 0.5rem;
+  background: var(--c-pill);
+  border: 1px solid var(--c-yellow);
+  color: var(--c-yellow);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+.row__name {
+  grid-area: name;
+  font-weight: 600;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+  line-height: 1.25;
+  color: var(--c-bone);
+}
+.row__brief {
+  grid-area: brief;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--c-sand);
+}
+.row__badge {                                     /* solo existe en el HTML si el plato tiene etiqueta */
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  vertical-align: 0.1em;
+  background: rgba(166, 44, 24, 0.35);
+  border: 1px solid var(--c-yellow);
+  color: var(--c-yellow);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.row__price {
+  grid-area: price;
+  justify-self: end;
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c-yellow);
+}
+/* Icono + (dos barras). Abierto: gira 45° y se vuelve × terracota */
+.row__plus {
+  grid-area: plus;
+  position: relative;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--c-yellow);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.row__plus::before, .row__plus::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  background: currentColor;
+}
+.row__plus::before { width: 100%; height: 2px; margin: -1px 0 0 -50%; }
+.row__plus::after { width: 2px; height: 100%; margin: -50% 0 0 -1px; }
+.row.is-open .row__plus { transform: rotate(45deg); color: var(--c-red); }
+
+/* ---------- Fila abierta (acordeón sin ventanas) ---------- */
+.row__panel { display: grid; grid-template-rows: 1fr; }
+.row__clip { min-height: 0; overflow: hidden; }
+.row__body {
+  display: grid;
+  gap: 1.25rem 1.75rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--c-open);
+  border-left: 3px solid var(--c-red);
+}
+.row__body--img { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; }
+.row__photo { margin: 0; border: 1px solid var(--c-yellow); background: #000; }
+.row__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.row__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+}
+.row__full { margin-top: 0.6rem; max-width: 40rem; color: var(--c-bone); line-height: 1.6; }
+.row__sides { margin-top: 0.7rem; color: var(--c-sand); line-height: 1.5; }
+.row__sides strong { color: var(--c-yellow); font-weight: 600; }
+
+/* Con JavaScript: solo se ve el andén activo y las filas empiezan cerradas.
+   Sin JavaScript: todo el texto está visible (y las pestañas se ocultan). */
+html:not(.js) .carta__tabs { display: none; }
+html:not(.js) .carta__panel { border-top: 1px solid rgba(243, 216, 120, 0.14); }
+.js .carta__panel { display: none; }
+.js .carta__panel.is-active { display: block; }
+.js .row__panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s;
+}
+.js .row.is-open .row__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.3s ease, visibility 0s linear 0s;
+}
+
+/* ---------- Split-flap: giro vertical de cada fila al entrar o al cambiar de andén ---------- */
+.carta__panel { perspective: 1100px; }
+.carta.is-ready .row { opacity: 0; transform: rotateX(-90deg); transform-origin: 50% 0; backface-visibility: hidden; }
+.carta__panel.is-flip .row {
+  animation: carta-flap 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation-delay: calc(var(--r) * 60ms);
+}
+@keyframes carta-flap {
+  from { opacity: 0; transform: rotateX(-90deg); }
+  40%  { opacity: 1; }
+  to   { opacity: 1; transform: rotateX(0deg); }
+}
+
+/* ---------- Botones de acción (barra al pie del tablero) ---------- */
+.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.act--primary { background: var(--c-red); border: 1px solid var(--c-red); color: var(--c-yellow); }
+.act--primary:hover, .act--primary:focus-visible { background: var(--c-yellow); border-color: var(--c-yellow); color: var(--c-bg); }
+.act--ghost { background: transparent; border: 1px solid var(--c-yellow); color: var(--c-yellow); }
+.act--ghost:hover, .act--ghost:focus-visible { background: rgba(243, 216, 120, 0.14); }
+.act:focus-visible { outline: 2px solid var(--c-yellow); outline-offset: 3px; }
+
+.carta__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--c-board);
+  border: 1px solid rgba(243, 216, 120, 0.2);
+}
+.carta__foot .act { flex: 1 1 260px; max-width: 440px; }
+@media (max-width: 640px) {
+  .carta__foot .act { flex: 1 1 100%; max-width: none; }
+}
+
+/* ---------- Móvil: una sola columna ---------- */
+@media (max-width: 640px) {
+  .carta { padding-inline: 0.75rem; }
+  .carta__tab { padding: 0 1.1rem; }
+  .carta__gate, .carta__gate-desc { padding-inline: 1rem; }
+  .row__btn {
+    grid-template-columns: auto minmax(0, 1fr) 1.35rem;
+    grid-template-areas:
+      "num name  plus"
+      "num brief plus"
+      "num price plus";
+    column-gap: 0.9rem;
+    row-gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    align-items: start;
+  }
+  .row__plus { margin-top: 0.1rem; }
+  .row__price { justify-self: start; text-align: left; margin-top: 0.2rem; }
+  .row__body { padding: 1rem; }
+  .row__body--img { grid-template-columns: minmax(0, 1fr); }      /* foto arriba a ancho completo, texto debajo */
+}
+
+/* ---------- Sin movimiento: panel completo al instante, sin giro 3D ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .carta.is-ready .row { opacity: 1; transform: none; }
+  .carta__panel.is-flip .row { animation: none; }
+  .js .row__panel, .js .row.is-open .row__panel { transition: none; }
+  .row__plus, .row__btn, .carta__tab, .act { transition: none; }
+}

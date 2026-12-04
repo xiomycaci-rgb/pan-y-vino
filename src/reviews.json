@@ -1,0 +1,59 @@
+{
+  "_ayuda": "Rellena SOLO con datos reales copiados de Google Maps. Si 'reviews' tiene menos de 3 reseñas, la sección Reseñas NO se publica. Después ejecuta: node tools/build.mjs",
+  "rating": null,
+  "count": null,
+  "mapsUrl": "",
+  "reviewUrl": "",
+  "reviews": [],
+  "_ejemploDeUnaReseña": { "name": "Nombre o iniciales exactas", "month": "2026-04", "lang": "es", "stars": 5, "text": "Texto literal de la reseña, en su idioma original" },
+  "i18n": {
+    "en": {
+      "title": "What our passengers say",
+      "sub": "Real reviews from Google",
+      "score": "{x} out of 5 · {n} reviews on Google",
+      "card": "PASSENGER REVIEW",
+      "read": "Read all reviews on Google",
+      "leave": "Leave us a review",
+      "prev": "Previous review",
+      "next": "Next review",
+      "dot": "Review {n}",
+      "g": "Google"
+    },
+    "es": {
+      "title": "Lo que dicen nuestros pasajeros",
+      "sub": "Reseñas reales de Google",
+      "score": "{x} de 5 · {n} reseñas en Google",
+      "card": "RESEÑA DE PASAJERO",
+      "read": "Leer todas las reseñas en Google",
+      "leave": "Déjanos tu reseña",
+      "prev": "Reseña anterior",
+      "next": "Reseña siguiente",
+      "dot": "Reseña {n}",
+      "g": "Google"
+    },
+    "et": {
+      "title": "Mida meie reisijad ütlevad",
+      "sub": "Päris arvustused Google'ist",
+      "score": "{x} 5-st · {n} arvustust Google'is",
+      "card": "REISIJA ARVUSTUS",
+      "read": "Loe kõiki arvustusi Google'is",
+      "leave": "Jäta meile arvustus",
+      "prev": "Eelmine arvustus",
+      "next": "Järgmine arvustus",
+      "dot": "Arvustus {n}",
+      "g": "Google"
+    },
+    "ru": {
+      "title": "Что говорят наши пассажиры",
+      "sub": "Реальные отзывы из Google",
+      "score": "{x} из 5 · отзывов в Google: {n}",
+      "card": "ОТЗЫВ ПАССАЖИРА",
+      "read": "Читать все отзывы в Google",
+      "leave": "Оставить отзыв",
+      "prev": "Предыдущий отзыв",
+      "next": "Следующий отзыв",
+      "dot": "Отзыв {n}",
+      "g": "Google"
+    }
+  }
+}

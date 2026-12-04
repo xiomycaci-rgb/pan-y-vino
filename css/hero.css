@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Peruvian Terminal · Sección 3 · Portada
+   Pantalla completa (100 vh): fondo negro, greca terracota gigante recortada
+   abajo (120 px), mascota a la derecha (centrada sobre el titular en móvil).
+   Todo se escribe como texto en la página; la animación solo decora.
+   0,0 s = la persiana de la intro ya va subiendo (clase "intro-reveal").
+   ========================================================================== */
+
+/* Estados iniciales: solo con JavaScript y antes de revelar. Sin JS todo se ve. */
+.js:not(.intro-reveal) .rv,
+.js:not(.intro-reveal) .w__in { opacity: 0; }
+.js:not(.intro-reveal) .w__in { transform: translate3d(0, 110%, 0); }
+
+.hero {
+  --lines: 2;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: var(--header-h) 0 150px;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 60% at 76% 46%, rgba(167, 38, 7, 0.26), transparent 70%),
+    var(--negro);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 2rem clamp(20px, 5vw, 72px);
+}
+
+html[lang="es"] .hero, html[lang="et"] .hero, html[lang="ru"] .hero { --lines: 3; }
+
+/* ---------- Titular (un solo h1 con dos líneas) ---------- */
+.hero__title { font-weight: 700; }
+
+.hero__line1 {
+  display: block;
+  font-family: var(--font-display);
+  /* El tamaño depende del ancho Y del alto de la pantalla (y de las líneas que ocupa el titular) para que la portada mida 100 vh */
+  font-size: clamp(3.6rem, min(11.4vw, calc((100svh - 540px) / (0.88 * var(--lines, 2)))), 9.75rem);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--crema);
+}
+.hero__line2 {
+  display: block;
+  margin-top: 1.1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.9vw, 1.4rem);
+  letter-spacing: 0.04em;
+  color: var(--dorado);
+}
+
+/* Subida desde máscara, palabra por palabra */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.02em 0.06em;
+  margin: -0.04em -0.02em -0.06em;
+}
+.w__in { display: inline-block; }
+.intro-reveal .w__in {
+  animation: hero-word 0.44s var(--ease-soft) calc(var(--i) * 0.08s) backwards;
+}
+@keyframes hero-word {
+  from { transform: translate3d(0, 110%, 0); }
+}
+
+/* Subida de 20 px con fundido */
+.intro-reveal .rv-up {
+  animation: hero-up 0.35s var(--ease-soft) var(--d, 0s) backwards;
+}
+@keyframes hero-up {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+}
+
+.hero__sub {
+  max-width: 34em;
+  margin-top: 1.25rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--hueso);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.9rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.075rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn:active { transform: translateY(2px); }
+
+/* Principal: terracota con texto crema → crema con texto negro en 0,2 s + greca de 3 px en el borde */
+.btn--primary {
+  color: var(--crema);
+  background: var(--terracota);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+.btn--primary::before,
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  z-index: -1;
+  background-repeat: repeat-x;
+  background-size: 18px 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='6' viewBox='0 0 18 6'%3E%3Cpath d='M0 4.5H3V3H6V1.5H12V3H15V4.5H18' fill='none' stroke='%23a72607' stroke-width='3'/%3E%3C/svg%3E");
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.2s ease;
+}
+.btn--primary::before { top: 0; transform: scaleY(-1); }
+.btn--primary::after { bottom: 0; }
+.btn--primary:hover,
+.btn--primary:focus-visible { background: var(--crema); color: var(--negro); }
+.btn--primary:hover::before, .btn--primary:hover::after,
+.btn--primary:focus-visible::before, .btn--primary:focus-visible::after { clip-path: inset(0 0 0 0); }
+
+/* Secundario: borde crema; al pasar se rellena de crema de izquierda a derecha en 0,25 s */
+.btn--ghost {
+  color: var(--crema);
+  border: 2px solid var(--crema);
+  background: transparent;
+  transition: color 0.25s ease, transform 0.1s ease;
+}
+.btn--ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--crema);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease-soft);
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible { color: var(--negro); }
+.btn--ghost:hover::before,
+.btn--ghost:focus-visible::before { transform: scaleX(1); }
+
+/* ---------- Mascota ----------
+   Capas separadas para que no se pisen: scroll → entrada → flotar → inclinación */
+.hero__mascot {
+  display: grid;
+  justify-items: center;
+}
+.mascot__scroll,
+.mascot__enter,
+.mascot__float,
+.mascot__tilt { width: min(100%, 560px); }
+.mascot__tilt {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+.mascot__tilt img { width: 100%; height: auto; filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.5)); }
+
+.intro-reveal .mascot__enter {
+  animation: mascot-in 0.8s var(--ease-soft) backwards;
+}
+@keyframes mascot-in {
+  from { opacity: 0; transform: translate3d(80px, 0, 0); }
+}
+/* Después flota para siempre: sube y baja 12 px cada 3 s */
+.intro-reveal .mascot__float {
+  animation: mascot-float 3s ease-in-out 0.8s infinite;
+}
+@keyframes mascot-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -12px, 0); }
+}
+
+/* ---------- Greca gigante recortada abajo (120 px) ---------- */
+.hero__greca {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background-repeat: repeat-x;
+  background-size: 240px 120px;
+  background-position: center bottom;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cpath d='M0 108H30V60H90V12H150V60H210V108H240' fill='none' stroke='%23a72607' stroke-width='30'/%3E%3C/svg%3E");
+  will-change: transform;
+}
+
+/* ---------- Indicador inferior ---------- */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 138px;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin-left: -2rem;
+  width: 4rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hueso);
+  text-decoration: none;
+}
+.hero__scroll svg {
+  width: 26px;
+  height: 20px;
+  fill: none;
+  stroke: var(--dorado);
+  stroke-width: 3;
+  stroke-linejoin: miter;
+}
+.intro-reveal .hero__scroll {
+  animation: hero-fade 0.5s ease-out 1s backwards;
+}
+.intro-reveal .hero__scroll svg {
+  animation: scroll-step 1.5s ease-in-out 1.5s infinite;
+}
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes scroll-step {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* ---------- Bloques provisionales (secciones siguientes) ----------
+   Existen para que haya a dónde bajar y para que los enlaces de la cabecera funcionen. */
+.stub {
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  min-height: 70vh;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  scroll-margin-top: var(--header-h);
+  border-top: 1px solid rgba(244, 239, 230, 0.08);
+}
+.stub h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+  color: var(--crema);
+}
+.stub p { margin: 0; color: #aaa59d; }
+.stub h2 { margin: 0; }
+.stub__kicker {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dorado) !important;
+}
+.stub--visit { gap: 1.25rem; }
+.stub--visit address { display: grid; gap: 0.4rem; font-style: normal; color: var(--hueso); }
+.stub--visit address strong { color: var(--crema); font-weight: 600; }
+.stub--visit address a { text-underline-offset: 0.25em; }
+.stub--visit .btn { justify-self: center; margin-top: 0.5rem; }
+
+/* ---------- Móvil: mascota centrada sobre el titular ---------- */
+@media (max-width: 899px) {
+  .hero { align-items: start; padding-bottom: 132px; }
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    text-align: center;
+  }
+  .hero__mascot { order: -1; }
+  .mascot__scroll, .mascot__enter, .mascot__float, .mascot__tilt { width: min(40vw, 165px); }
+  .hero__line1 { font-size: clamp(3.1rem, 14.5vw, 5.4rem); }
+  .hero__line2 { margin-top: 0.7rem; font-size: 1rem; }
+  .hero__sub { margin: 0.8rem auto 0; font-size: 1rem; line-height: 1.5; }
+  .hero__cta { justify-content: center; gap: 0.6rem; margin-top: 1.25rem; }
+  .btn { min-height: 48px; }
+  .hero__scroll { bottom: 130px; }
+}
+/* En pantallas bajas el indicador "Baja" taparía los botones */
+@media (max-width: 899px) and (max-height: 760px) { .hero__scroll { display: none; } }
+
+/* ---------- Sin movimiento: todo visible desde el inicio, mascota quieta, sin efectos de scroll ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js:not(.intro-reveal) .rv,
+  .js:not(.intro-reveal) .w__in { opacity: 1; transform: none; }
+  .intro-reveal .w__in,
+  .intro-reveal .rv-up,
+  .intro-reveal .mascot__enter,
+  .intro-reveal .mascot__float,
+  .intro-reveal .hero__scroll,
+  .intro-reveal .hero__scroll svg { animation: none; }
+  .mascot__tilt { transition: none; transform: none !important; }
+  .btn--primary, .btn--primary::before, .btn--primary::after,
+  .btn--ghost, .btn--ghost::before { transition: none; }
+}

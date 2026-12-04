@@ -1,0 +1,31 @@
+{
+  "_ayuda": "Textos de Visítanos (Contacto y Cómo llegar). Enlaces (Instagram, Google Maps) al inicio de la sección en tools/build.mjs. ET y RU: de momento solo título y subtítulo (las páginas /et/ y /ru/ aún no existen). Después de editar: node tools/build.mjs",
+  "en": {
+    "title": "Visit us", "sub": "Next stop: Ülemiste",
+    "addressLabel": "Address", "address": "Keevise tn 10, 11415 Tallinn, Estonia",
+    "phoneLabel": "Phone", "hoursLabel": "Opening hours",
+    "rows": [ { "days": [1,2,3,4,5], "label": "Mon–Fri", "time": "11:00–17:00" }, { "days": [6], "label": "Sat", "time": "12:00–17:00" }, { "days": [0], "label": "Sun", "time": "Closed" } ],
+    "today": "TODAY",
+    "services": ["Dine in", "Take away", "Cards and mobile payments", "Free parking nearby"],
+    "servicesLabel": "Services",
+    "maps": "Open in Google Maps", "call": "Call us", "instagram": "Instagram",
+    "mapLabel": "Illustrated map of Ülemiste City in Tallinn: Peruvian Terminal at Keevise tn 10, three minutes on foot from the Ülemiste tram stop, with Ülemiste lake and Tallinn Airport nearby. Not to scale.",
+    "pin": "Peruvian Terminal", "walk": "From Ülemiste tram stop: 3 min on foot",
+    "stop": "Ülemiste tram stop", "airport": "Tallinn Airport", "lake": "Ülemiste järv", "pinBtn": "Highlight the walking route"
+  },
+  "es": {
+    "title": "Visítanos", "sub": "Próxima parada: Ülemiste",
+    "addressLabel": "Dirección", "address": "Keevise tn 10, 11415 Tallin, Estonia",
+    "phoneLabel": "Teléfono", "hoursLabel": "Horario",
+    "rows": [ { "days": [1,2,3,4,5], "label": "Lun–vie", "time": "11:00–17:00" }, { "days": [6], "label": "Sáb", "time": "12:00–17:00" }, { "days": [0], "label": "Dom", "time": "Cerrado" } ],
+    "today": "HOY",
+    "services": ["Para comer aquí", "Para llevar", "Tarjeta y pagos móviles", "Aparcamiento gratuito cerca"],
+    "servicesLabel": "Servicios",
+    "maps": "Abrir en Google Maps", "call": "Llámanos", "instagram": "Instagram",
+    "mapLabel": "Mapa ilustrado de Ülemiste City en Tallin: Peruvian Terminal en Keevise tn 10, a tres minutos a pie de la parada de tranvía de Ülemiste, con el lago Ülemiste y el aeropuerto de Tallin cerca. Sin escala.",
+    "pin": "Peruvian Terminal", "walk": "Desde la parada de tranvía de Ülemiste: 3 min a pie",
+    "stop": "Parada de tranvía Ülemiste", "airport": "Aeropuerto de Tallin", "lake": "Ülemiste järv", "pinBtn": "Resaltar la ruta a pie"
+  },
+  "et": { "title": "Külasta meid", "sub": "Järgmine peatus: Ülemiste" },
+  "ru": { "title": "Посетите нас", "sub": "Следующая остановка: Юлемисте" }
+}
