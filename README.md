@@ -74,3 +74,8 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 - **Galería editorial**: HALL grande (radius 16px) + PATIO como postal encima (`rotate: -2deg`), sin ENTRANCE. Parallax en `construirHistoria()` con `data-travel` (HALL 36 · cita 95 · PATIO 170). La frase flota sobre el cruce.
 - **Botones del Hero**: "See the menu" + "Reserve" (`data-reserve`). CTA "Reserve a table" al final de Our story.
 - **Luz del cursor**: ahora ágil (`LERP = 0.4`), más pequeña, y se ve el cursor normal. Para quitarla: `CURSOR_VELA = false` en js/main.js.
+
+## v8 · Asistente "Ask Pan y Vino"
+- `css/chat.css` + `js/chat.js` (enlazados en index.html). Píldora abajo a la derecha (z-index 60, por debajo del drawer z 200; oculta durante la intro y con el drawer abierto).
+- Respuestas, chips y palabras clave se editan arriba en `js/chat.js` (objeto `R`, `CHIPS`, función `detect`). "Escribiendo…" = `TYPING_MS` (600 ms).
+- Abre el drawer reutilizando `data-reserve` de reserve.js, sin tocar ese archivo.
