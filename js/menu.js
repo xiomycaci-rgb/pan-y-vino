@@ -77,8 +77,8 @@
   function paellaHTML(data) {
     var pa = data.paella, msg = encodeURIComponent(pa.whatsapp_message), url = 'https://wa.me/' + data.whatsapp + '?text=' + msg;
     return '<aside class="paella reveal" id="paella" aria-labelledby="paella-title">' +
-      '<svg class="paella-art" viewBox="0 0 160 124" fill="none" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<g class="steam" stroke="#E4B04A" stroke-width="2"><path d="M60 52 C54 44 66 38 60 28"/><path d="M80 50 C74 42 86 34 80 22"/><path d="M100 52 C94 44 106 38 100 28"/></g>' +
+      '<svg class="paella-art" viewBox="0 0 160 124" fill="none" stroke="#13262E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<g class="steam" stroke="#9E2A2B" stroke-width="2"><path d="M60 52 C54 44 66 38 60 28"/><path d="M80 50 C74 42 86 34 80 22"/><path d="M100 52 C94 44 106 38 100 28"/></g>' +
         '<ellipse cx="80" cy="80" rx="60" ry="17"/><ellipse cx="80" cy="80" rx="49" ry="11"/>' +
         '<path d="M20 82 C23 103 50 113 80 113 C110 113 137 103 140 82"/><path d="M20 78 H5 M140 78 H155"/>' +
         '<g fill="#9E2A2B" stroke="none"><circle cx="62" cy="78" r="2.6"/><circle cx="96" cy="82" r="2.6"/><circle cx="80" cy="84" r="2.2"/><circle cx="108" cy="77" r="2"/></g>' +
@@ -163,7 +163,7 @@
     // 🍷 el nivel de vino sube de 0 a 100 % mientras se baja por las categorías;
     //    (sin etiqueta junto a la copa: el título de cada categoría aparece una sola vez)
     ScrollTrigger.create({
-      trigger: cats, start: 'top 65%', end: 'bottom 80%', scrub: 0.6,
+      trigger: cats, start: 'top 60%', endTrigger: gsap.utils.toArray('.cat').pop(), end: 'top 65%', scrub: 0.6,   // 0 % al entrar en TAPAS → 100 % al llegar a DESSERTS; al subir se vacía
       onUpdate: function (self) { nivel(self.progress); }
     });
 

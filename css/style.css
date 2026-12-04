@@ -359,27 +359,27 @@ html.menu-open #site-header { transform: none; background: transparent; border-b
 
 /* ════════════════════════════════════════════════════════
    🍷 SECCIÓN 3 · LA CARTA & MARIDAJES
-   🎨 Tarjeta petróleo #0B2229 · textos crema #F5EFE6 / #D8CFC0 · acentos solo vino #9E2A2B y dorado suave
+   🎨 Fondo petróleo #0E2B33 · tarjeta marfil #F7F3EB · textos #13262E · precios y detalles en vino #9E2A2B
    ════════════════════════════════════════════════════════ */
 .carta {
-  --papel: #0B2229;           /* 🌊 contenedor petróleo */
-  --crema: #F5EFE6;           /* 🥛 títulos */
-  --crema2: #D8CFC0;          /* 🥛 subtítulos y descripciones */
+  --papel: #F7F3EB;           /* 📜 tarjeta marfil */
+  --crema: #13262E;           /* 🖋️ títulos (tinta oscura) */
+  --crema2: #2B3F47;          /* 🖋️ subtítulos y descripciones */
   --vino: #9E2A2B;            /* 🍷 acento decorativo */
-  --oro: #E4B04A;             /* ✨ dorado suave: acentos legibles */
-  --linea: rgba(216, 207, 192, .22);
+  --oro: #9E2A2B;             /* 🍷 acentos y precios en vino */
+  --linea: rgba(19, 38, 46, .2);
   --cond: 'Oswald', 'Arial Narrow', 'Roboto Condensed', Impact, sans-serif;
-  --stick-top: calc(var(--header-h) + 14px);
-  position: relative; background: #061519; padding: clamp(3rem, 8vw, 7rem) clamp(12px, 4vw, 56px) clamp(4rem, 9vw, 8rem);
+  --stick-top: 120px;
+  position: relative; background: #0E2B33; padding: clamp(3rem, 8vw, 7rem) clamp(12px, 4vw, 56px) clamp(4rem, 9vw, 8rem);
 }
-html.hdr-off .carta, html.hdr-off .carta-glass { --stick-top: 14px; }
+html.hdr-off .carta, html.hdr-off .carta-glass { --stick-top: 120px; }
 
 .carta-paper {
   position: relative; max-width: 1120px; margin: 0 auto; color: var(--crema2); background: var(--papel);
-  border-radius: 14px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(228, 176, 74, .14);
+  border-radius: 14px; overflow: clip; box-shadow: 0 40px 90px rgba(0, 0, 0, .45), 0 0 0 1px rgba(19, 38, 46, .12);
 }
-.paper-band { height: 8px; background: var(--vino); box-shadow: inset 0 -2px 0 rgba(228, 176, 74, .55); }
-.paper-band--end { box-shadow: inset 0 2px 0 rgba(228, 176, 74, .55); }
+.paper-band { height: 8px; background: var(--vino); box-shadow: inset 0 -2px 0 rgba(255, 255, 255, .25); }
+.paper-band--end { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25); }
 
 .carta-head { padding: clamp(2rem, 5vw, 3.6rem) clamp(1.1rem, 4vw, 3.5rem) clamp(1.2rem, 3vw, 2rem); text-align: center; }
 .carta-head h2 { margin: 0; color: var(--crema); font: 600 clamp(2.2rem, 5.5vw, 3.8rem)/1 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
@@ -389,9 +389,9 @@ html.hdr-off .carta, html.hdr-off .carta-glass { --stick-top: 14px; }
 /* estructura: copa a la izquierda (sticky), categorías a la derecha */
 .carta-body { display: grid; grid-template-columns: minmax(150px, 26%) 1fr; gap: clamp(1rem, 4vw, 3.5rem); padding: 0 clamp(1.1rem, 4vw, 3.5rem) clamp(2rem, 5vw, 3.5rem); align-items: start; }
 .carta-glass {
-  --stick-top: calc(var(--header-h) + 14px);
+  --stick-top: 120px;
   position: sticky; top: var(--stick-top); transition: top .45s ease;
-  height: min(calc(100svh - var(--stick-top) - 28px), 600px);
+  height: min(calc(100svh - var(--stick-top) - 32px), 560px);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .glass { position: relative; flex: 1 1 auto; min-height: 0; aspect-ratio: 200 / 520; max-width: 100%; }
@@ -403,7 +403,7 @@ html.hdr-off .carta, html.hdr-off .carta-glass { --stick-top: 14px; }
 .legend-t { color: var(--oro); font-weight: 600; }
 .legend-i { display: inline-flex; align-items: center; gap: .4rem; }
 .legend-hint { margin-left: auto; color: var(--crema2); opacity: .8; letter-spacing: .1em; }
-.wdot { display: inline-block; flex: none; width: .72em; height: .72em; border-radius: 50%; background: var(--c); border: 1px solid rgba(245, 239, 230, .55); vertical-align: baseline; }
+.wdot { display: inline-block; flex: none; width: .72em; height: .72em; border-radius: 50%; background: var(--c); border: 1px solid rgba(19, 38, 46, .45); vertical-align: baseline; }
 .legend .wdot { width: .95em; height: .95em; }
 
 /* categorías */
@@ -418,7 +418,7 @@ html.hdr-off .carta, html.hdr-off .carta-glass { --stick-top: 14px; }
 .cat-pair span { margin-left: .3rem; }
 .dishes { list-style: none; margin: 0; padding: 0; }
 .dish { border-radius: 6px; transition: background-color .3s; }
-.dish.is-open { background: rgba(228, 176, 74, .10); }
+.dish.is-open { background: rgba(158, 42, 43, .08); }
 .dish-row {
   display: flex; align-items: baseline; gap: .5rem; width: 100%; padding: .5rem .35rem; margin: 0;
   border: 0; background: none; color: var(--crema); text-align: left; font: 600 clamp(1.05rem, 1.7vw, 1.28rem)/1.25 var(--serif);
@@ -427,7 +427,7 @@ button.dish-row { cursor: pointer; }
 button.dish-row:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px; border-radius: 4px; }
 .dish-name { flex: 0 1 auto; }
 .dish-dots { display: inline-flex; gap: .22rem; align-self: center; }
-.dish-lead { flex: 1 1 1rem; min-width: 1rem; align-self: flex-end; margin-bottom: .32em; border-bottom: 2px dotted rgba(216, 207, 192, .35); }   /* línea punteada como en la carta */
+.dish-lead { flex: 1 1 1rem; min-width: 1rem; align-self: flex-end; margin-bottom: .32em; border-bottom: 2px dotted rgba(19, 38, 46, .35); }   /* línea punteada como en la carta */
 .dish-price { flex: none; color: var(--oro); font-variant-numeric: lining-nums tabular-nums; }
 button.dish-row:hover .dish-name { color: var(--oro); }
 
@@ -441,7 +441,7 @@ button.dish-row:hover .dish-name { color: var(--oro); }
 .dish-note .serve { color: var(--oro); }
 
 /* 🥘 bloque de la paella */
-.paella { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); margin: 0 0 clamp(2rem, 4.5vw, 3.2rem); padding: clamp(1.1rem, 3vw, 1.8rem); border: 1.5px solid var(--vino); border-radius: 12px; background: rgba(245, 239, 230, .04); }
+.paella { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); margin: 0 0 clamp(2rem, 4.5vw, 3.2rem); padding: clamp(1.1rem, 3vw, 1.8rem); border: 1.5px solid var(--vino); border-radius: 12px; background: rgba(158, 42, 43, .05); }
 .paella-art { flex: none; width: clamp(110px, 16vw, 160px); height: auto; overflow: visible; }
 .steam path { stroke-dasharray: 5 5; opacity: 0; animation: vapor 5.5s ease-in-out infinite; }
 .steam path:nth-child(2) { animation-delay: 1.4s; } .steam path:nth-child(3) { animation-delay: 2.8s; }
@@ -463,9 +463,10 @@ button.dish-row:hover .dish-name { color: var(--oro); }
   .carta-body { display: block; padding-top: 0; }
   /* 📱 la copa queda pequeña arriba, también fija, sin etiqueta */
   .carta-glass {
+    --stick-top: calc(var(--header-h) + 14px);
     top: var(--stick-top); z-index: 5; height: auto; flex-direction: row; justify-content: center;
     margin: 0 calc(-1 * clamp(1.1rem, 4vw, 3.5rem)) 1rem; padding: .4rem clamp(1.1rem, 4vw, 3.5rem);
-    background: var(--papel); border-bottom: 1px solid rgba(158, 42, 43, .7);
+    background: var(--papel); border-bottom: 1px solid rgba(158, 42, 43, .5);
   }
   html.hdr-off .carta-glass { --stick-top: 0px; }               /* sin header: la barra pega arriba del todo */
   .glass { flex: none; height: 58px; width: auto; }

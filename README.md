@@ -90,3 +90,7 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 - Hero: velo `rgba(9, 23, 28, .62)` + sombra radial suave tras el bloque central.
 - Galería sin marco blanco ni rotación; `Patio` → `Courtyard`.
 - Menú: tarjeta petróleo con texto crema; eliminada la etiqueta que duplicaba `FROM THE GRILL`; corregida una llave `}` suelta que anulaba los estilos de `.carta`.
+
+## v12 · Menú editorial
+- `#menu`: fondo `#0E2B33` (igual que la sección superior) y tarjeta marfil `#F7F3EB` con texto `#13262E`; precios y detalles en vino `#9E2A2B`.
+- Copa `sticky` (`top: 120px` en escritorio) cuyo nivel de vino va ligado al scroll: vacía en TAPAS & SNACKS, llena al llegar a DESSERTS, y se vacía al subir (`menu.js`, ScrollTrigger con `scrub`). Ojo: no poner `overflow: hidden` en los ancestros de la copa (rompe el sticky; se usa `overflow: clip`).
