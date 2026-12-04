@@ -1,0 +1,200 @@
+{
+  "_help": "Todo el contenido de la carta. Los precios y platos se pueden editar aquí o desde data/menu.csv (ver README). 'wine' en un plato: vacío = hereda el vino sugerido de su categoría; 'none' = sin punto.",
+  "currency": "",
+  "_currency_help": "La carta impresa no indica moneda. Cuando se confirme, escribir aquí por ejemplo \"€\" y se añadirá detrás de cada precio.",
+  "whatsapp": "3725258517",
+  "allergy_notice": "Please let us know about any allergies.",
+  "wine_types": {
+    "white": {
+      "label": "White",
+      "color": "#EFD36B"
+    },
+    "red": {
+      "label": "Red",
+      "color": "#8E1B2B"
+    },
+    "rose": {
+      "label": "Rosé",
+      "color": "#E58A9A"
+    },
+    "sparkling": {
+      "label": "Sparkling",
+      "color": "#8CCBD8"
+    },
+    "sweet": {
+      "label": "Sweet",
+      "color": "#D98E2B"
+    }
+  },
+  "categories": [
+    {
+      "id": "tapas",
+      "title": "Tapas & Snacks",
+      "icon": "sprig",
+      "items": [
+        {
+          "name": "Olives",
+          "price": 5.0
+        },
+        {
+          "name": "Marinated Artichoke Hearts",
+          "price": 8.0
+        },
+        {
+          "name": "Cheese Plate",
+          "price": 15.0
+        },
+        {
+          "name": "Meat Plate",
+          "price": 15.0
+        },
+        {
+          "name": "Mixed Tapas (small)",
+          "price": 15.0
+        },
+        {
+          "name": "Mixed Tapas (big)",
+          "price": 22.5
+        },
+        {
+          "name": "French Fries",
+          "price": 5.0
+        }
+      ]
+    },
+    {
+      "id": "starters",
+      "title": "Starters",
+      "icon": "sprig",
+      "pairing": {
+        "wine": "white",
+        "text": "Fresh, crisp whites go well with ceviche and salads.",
+        "_status": "placeholder: confirmar con el dueño"
+      },
+      "items": [
+        {
+          "name": "Fresh Salad with Ciabatta",
+          "price": 7.5
+        },
+        {
+          "name": "Traditional Peruvian Ceviche",
+          "price": 13.5
+        },
+        {
+          "name": "Extra Burrata",
+          "price": 12.5
+        }
+      ]
+    },
+    {
+      "id": "sandwiches",
+      "title": "Sandwiches & Paninis",
+      "icon": "sandwich",
+      "items": [
+        {
+          "name": "Grilled Chicken Sandwich",
+          "price": 9.5
+        },
+        {
+          "name": "Grilled Steak Sandwich",
+          "price": 13.5
+        },
+        {
+          "name": "Veggie & Cheese Panini",
+          "price": 7.0
+        },
+        {
+          "name": "Angus Burger",
+          "price": 16.0
+        }
+      ]
+    },
+    {
+      "id": "grill",
+      "title": "From the Grill",
+      "icon": "flame",
+      "note": "All grill dishes are served with fresh salad, grilled potatoes and ciabatta.",
+      "pairing": {
+        "wine": "red",
+        "text": "Reds stand up to the flame of the grill.",
+        "_status": "placeholder: confirmar con el dueño"
+      },
+      "items": [
+        {
+          "name": "Vegetarian Mixed Grill",
+          "price": 9.0
+        },
+        {
+          "name": "Grilled Anticuchos",
+          "price": 9.5
+        },
+        {
+          "name": "Grilled Chicken",
+          "price": 12.0
+        },
+        {
+          "name": "Italian Salcicce",
+          "price": 12.0
+        },
+        {
+          "name": "Grilled Salmon",
+          "price": 16.0
+        },
+        {
+          "name": "Grilled Tiger Prawns",
+          "price": 15.5
+        },
+        {
+          "name": "Grilled Entrecote",
+          "price": 26.0,
+          "check": "Precio corregido a mano en la carta: confirmar"
+        },
+        {
+          "name": "Grilled Octopus",
+          "price": 18.0
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "title": "Desserts",
+      "icon": "cake",
+      "pairing": {
+        "wine": [
+          "sweet",
+          "sparkling"
+        ],
+        "text": "Sweet or sparkling wines to finish.",
+        "_status": "placeholder: confirmar con el dueño"
+      },
+      "items": [
+        {
+          "name": "Ice Cream with Chocolate Sauce",
+          "price": 3.5
+        },
+        {
+          "name": "Chocolate Cake with Ice Cream",
+          "price": 7.0
+        },
+        {
+          "name": "Churros with Ice Cream",
+          "price": 7.0
+        }
+      ]
+    }
+  ],
+  "paella": {
+    "after": "sandwiches",
+    "title": "Paella",
+    "lead": "Ask us about our preorder paella!",
+    "types": [
+      "Vegetable",
+      "Chicken",
+      "Rabbit",
+      "Seafood"
+    ],
+    "min_people": 2,
+    "button": "Pre-order paella",
+    "whatsapp_message": "Hi! I'd like to pre-order a paella at Pan y Vino. Type: ___ (vegetable, chicken, rabbit or seafood). For ___ people on ___."
+  }
+}

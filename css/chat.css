@@ -1,0 +1,42 @@
+/* 💬 Asistente "Ask Pan y Vino" — paleta: #0E2B33 fondo · #F5EFE6 crema · #9E2A2B vino */
+.pyv-chat { --c-bg: #0E2B33; --c-cream: #F5EFE6; --c-wine: #9E2A2B; position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: clamp(14px, 2.4vw, 28px); z-index: 60; font-family: var(--sans, 'Montserrat', system-ui, sans-serif); color: var(--c-cream); }
+html.intro-on .pyv-chat, html.rsv-open .pyv-chat { opacity: 0; visibility: hidden; pointer-events: none; }
+.pyv-chat { transition: opacity .3s ease, visibility .3s; }
+
+.pyv-chat__pill { display: inline-flex; align-items: center; gap: .6rem; height: 46px; padding: 0 1.1rem 0 .95rem; border-radius: 999px; background: var(--c-bg); color: var(--c-cream); border: 1px solid rgba(245, 239, 230, .28); font: 500 .72rem/1 var(--sans, sans-serif); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); transition: border-color .25s, transform .25s; }
+.pyv-chat__pill:hover { border-color: rgba(245, 239, 230, .6); transform: translateY(-2px); }
+.pyv-chat__pill:focus-visible, .pyv-chat button:focus-visible, .pyv-chat input:focus-visible { outline: 2px solid var(--c-cream); outline-offset: 2px; }
+.pyv-chat__pill svg { width: 18px; height: 18px; flex: none; }
+.pyv-chat__dot { width: 7px; height: 7px; border-radius: 50%; background: #4CC477; box-shadow: 0 0 0 3px rgba(76, 196, 119, .18); }
+.pyv-chat.is-open .pyv-chat__pill { display: none; }
+
+.pyv-chat__win { position: absolute; right: 0; bottom: 0; width: 340px; max-width: calc(100vw - 28px); height: min(520px, calc(100svh - 40px)); display: flex; flex-direction: column; background: var(--c-bg); border: 1px solid rgba(245, 239, 230, .24); border-radius: 18px; box-shadow: 0 24px 70px rgba(0, 0, 0, .55); overflow: hidden; transform-origin: 100% 100%; opacity: 0; transform: translateY(14px) scale(.96); visibility: hidden; transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+.pyv-chat.is-open .pyv-chat__win { opacity: 1; transform: none; visibility: visible; }
+.pyv-chat__head { display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; border-bottom: 1px solid rgba(245, 239, 230, .14); }
+.pyv-chat__title { flex: 1; font: 500 .72rem/1.2 var(--sans, sans-serif); letter-spacing: .16em; text-transform: uppercase; }
+.pyv-chat__title small { display: block; margin-top: .3rem; font-size: .6rem; letter-spacing: .08em; text-transform: none; opacity: .6; }
+.pyv-chat__x { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(245, 239, 230, .25); background: none; color: var(--c-cream); cursor: pointer; font-size: 1rem; line-height: 1; }
+.pyv-chat__x:hover { border-color: var(--c-cream); }
+
+.pyv-chat__log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; scroll-behavior: smooth; }
+.pyv-msg { max-width: 86%; padding: .65rem .85rem; border-radius: 14px; font: 400 .88rem/1.45 var(--sans, sans-serif); animation: pyvIn .25s ease both; }
+.pyv-msg--bot { align-self: flex-start; background: rgba(245, 239, 230, .08); border: 1px solid rgba(245, 239, 230, .16); border-bottom-left-radius: 4px; }
+.pyv-msg--me { align-self: flex-end; background: var(--c-wine); border-bottom-right-radius: 4px; }
+.pyv-typing { display: inline-flex; gap: 4px; padding: .8rem .9rem; }
+.pyv-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--c-cream); opacity: .4; animation: pyvDot 1s infinite ease-in-out; }
+.pyv-typing i:nth-child(2) { animation-delay: .15s; } .pyv-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes pyvDot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@keyframes pyvIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.pyv-act { align-self: flex-start; margin-top: -.1rem; padding: .6rem 1rem; border-radius: 999px; border: 1px solid var(--c-cream); background: var(--c-wine); color: var(--c-cream); font: 500 .72rem/1 var(--sans, sans-serif); letter-spacing: .1em; cursor: pointer; animation: pyvIn .25s ease both; }
+.pyv-act:hover { filter: brightness(1.15); }
+
+.pyv-chat__chips { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: 0 1rem .7rem; }
+.pyv-chip { padding: .55rem .5rem; text-align: center; line-height: 1.2; border-radius: 999px; border: 1px solid rgba(245, 239, 230, .3); background: none; color: var(--c-cream); font: 400 .7rem/1.2 var(--sans, sans-serif); cursor: pointer; transition: background .2s, border-color .2s; }
+.pyv-chip:hover { background: rgba(158, 42, 43, .45); border-color: var(--c-cream); }
+.pyv-chat__form { display: flex; gap: .5rem; padding: .7rem 1rem 1rem; border-top: 1px solid rgba(245, 239, 230, .14); }
+.pyv-chat__form input { flex: 1; min-width: 0; height: 40px; padding: 0 .9rem; border-radius: 999px; border: 1px solid rgba(245, 239, 230, .28); background: rgba(245, 239, 230, .05); color: var(--c-cream); font: 400 .85rem var(--sans, sans-serif); }
+.pyv-chat__form input::placeholder { color: rgba(245, 239, 230, .5); }
+.pyv-chat__form button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--c-wine); color: var(--c-cream); cursor: pointer; font-size: 1rem; }
+@media (max-width: 480px) { .pyv-chat__win { width: calc(100vw - 28px); } }
+@media (prefers-reduced-motion: reduce) { .pyv-msg, .pyv-act, .pyv-chat__win { animation: none; transition: opacity .1s; } .pyv-typing i { animation: none; opacity: .7; } }
