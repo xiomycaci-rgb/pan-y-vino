@@ -65,13 +65,14 @@
      ═══════════════════════════════════════════ */
   var heroListo = false;
   var vela = { x: -999, y: -999, tx: -999, ty: -999, r: 0, tr: 0, raf: 0, viva: false };
-  var LERP = 0.12, RADIO = 190;
+  var CURSOR_VELA = true;                                         // ✏️ pon false para quitar la luz del cursor
+  var LERP = 0.4, RADIO = 140;                                    // ⚡ más ágil: sigue al mouse casi pegada (antes 0,12); radio del círculo que revela la foto
   var luzVela = $('.candle-light');
 
   function tickVela() {
     vela.x += (vela.tx - vela.x) * LERP; vela.y += (vela.ty - vela.y) * LERP; vela.r += (vela.tr - vela.r) * LERP;
     veil.style.setProperty('--mx', vela.x + 'px'); veil.style.setProperty('--my', vela.y + 'px'); veil.style.setProperty('--r', Math.max(0, vela.r) + 'px');
-    luzVela.style.transform = 'translate3d(' + (vela.x - 220) + 'px,' + (vela.y - 220) + 'px,0)';
+    luzVela.style.transform = 'translate3d(' + (vela.x - 150) + 'px,' + (vela.y - 150) + 'px,0)';
     var quieto = Math.abs(vela.tx - vela.x) < 0.2 && Math.abs(vela.ty - vela.y) < 0.2 && Math.abs(vela.tr - vela.r) < 0.2;
     vela.raf = quieto ? 0 : requestAnimationFrame(tickVela);              // se duerme cuando alcanza al cursor
   }
@@ -81,7 +82,7 @@
     vela.viva = false; vela.tr = 0; scene.classList.remove('is-candle'); moverVela();
   }
 
-  if (puedeParallax) {
+  if (puedeParallax && CURSOR_VELA) {
     html.classList.add('candle-cursor');
     scene.addEventListener('mousemove', function (ev) {
       if (!heroListo) return;
@@ -255,14 +256,15 @@
 
     /* Momento 2 · El lugar: tres fotos con parallax de distinta velocidad */
     var movil = esMovil(), grid = $('.m2-grid');
-    gsap.utils.toArray('.ph').forEach(function (fig) {
+    gsap.utils.toArray('.ph, .floating-quote').forEach(function (fig) {      // HALL lento · cita a media velocidad · PATIO sube más (profundidad)
       var viaje = parseFloat(fig.dataset.travel) * (movil ? 0.45 : 1);
       gsap.fromTo(fig, { y: viaje / 2 }, { y: -viaje / 2, ease: 'none', scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.fromTo(fig.querySelector('.ph-frame > img'), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+      var interior = fig.querySelector('.ph-frame > img');
+      if (interior) gsap.fromTo(interior, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
     // cita flotante sobre el salón
-    gsap.fromTo('.floating-quote', { opacity: 0, y: 28 }, { opacity: 1, y: 0, ease: 'power2.out', scrollTrigger: { trigger: '.ph--salon', start: 'top 55%', end: 'top 20%', scrub: true } });
+    gsap.fromTo('.floating-quote', { opacity: 0 }, { opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: '.ph--patio', start: 'top 85%', end: 'top 50%', scrub: true } });
 
     // patio: de atardecer a noche; las luces se encienden en la segunda mitad
     var patio = $('.ph--patio');

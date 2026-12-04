@@ -67,3 +67,10 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 - Es una **demo**: no envía nada. Para conectarlo (TableOnline, DinnerBooking o WhatsApp), la función `submit()` de `js/reserve.js` es el punto donde ya están todos los datos (`state`).
 - Sin JavaScript, el botón Reserve sigue abriendo el WhatsApp del local.
 - El botón "Pre-order paella" de La Carta no cambia: sigue abriendo WhatsApp.
+
+
+## v7 · Historia, galería y Hero
+- **Texto bajo la ilustración**: párrafo "Tucked inside Tallinn's Old Town at Pikk 34…" (`.m1-text__body` en index.html).
+- **Galería editorial**: HALL grande (radius 16px) + PATIO como postal encima (`rotate: -2deg`), sin ENTRANCE. Parallax en `construirHistoria()` con `data-travel` (HALL 36 · cita 95 · PATIO 170). La frase flota sobre el cruce.
+- **Botones del Hero**: "See the menu" + "Reserve" (`data-reserve`). CTA "Reserve a table" al final de Our story.
+- **Luz del cursor**: ahora ágil (`LERP = 0.4`), más pequeña, y se ve el cursor normal. Para quitarla: `CURSOR_VELA = false` en js/main.js.
