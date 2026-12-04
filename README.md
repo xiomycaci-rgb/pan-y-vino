@@ -79,3 +79,6 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 - `css/chat.css` + `js/chat.js` (enlazados en index.html). Píldora abajo a la derecha (z-index 60, por debajo del drawer z 200; oculta durante la intro y con el drawer abierto).
 - Respuestas, chips y palabras clave se editan arriba en `js/chat.js` (objeto `R`, `CHIPS`, función `detect`). "Escribiendo…" = `TYPING_MS` (600 ms).
 - Abre el drawer reutilizando `data-reserve` de reserve.js, sin tocar ese archivo.
+
+## v9 · Cerebro del chatbot
+- Bilingüe EN/ES (detección por palabras): saludos, maridaje (botón "Explore the Menu ↓" → #menu), horarios, catas, reservas y respaldo elegante (botón "Reserve a table →"). Textos en el objeto `R` de js/chat.js. Chips en una sola fila con scroll horizontal suave.
