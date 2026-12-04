@@ -256,15 +256,24 @@
 
     /* Momento 2 · El lugar: tres fotos con parallax de distinta velocidad */
     var movil = esMovil(), grid = $('.m2-grid');
-    gsap.utils.toArray('.ph, .floating-quote').forEach(function (fig) {      // HALL lento · cita a media velocidad · PATIO sube más (profundidad)
+    gsap.utils.toArray('.ph').forEach(function (fig, i) {      // HALL lento · COURTYARD sube un poco más (profundidad)
       var viaje = parseFloat(fig.dataset.travel) * (movil ? 0.45 : 1);
       gsap.fromTo(fig, { y: viaje / 2 }, { y: -viaje / 2, ease: 'none', scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: true } });
       var interior = fig.querySelector('.ph-frame > img');
       if (interior) gsap.fromTo(interior, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+
+      // ✨ entrada suave: foto + pie suben con opacidad gradual (sobre elementos internos, para no chocar con el parallax del <figure>)
+      var marco = fig.querySelector('.ph-frame'), pie = fig.querySelector('figcaption');
+      gsap.set([marco, pie], { opacity: 0, y: 70 });
+      ScrollTrigger.create({ trigger: fig, start: 'top 88%', once: true,
+        onEnter: function () { gsap.to([marco, pie], { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', stagger: 0.08, delay: i * 0.12 }); } });
     });
 
-    // cita flotante sobre el salón
-    gsap.fromTo('.floating-quote', { opacity: 0 }, { opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: '.ph--patio', start: 'top 85%', end: 'top 50%', scrub: true } });
+    // cita: sube suavemente con su propio bloque, debajo del HALL
+    var cita = $('.floating-quote');
+    gsap.set(cita, { opacity: 0, y: 40 });
+    ScrollTrigger.create({ trigger: cita, start: 'top 90%', once: true,
+      onEnter: function () { gsap.to(cita, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }); } });
 
     // patio: de atardecer a noche; las luces se encienden en la segunda mitad
     var patio = $('.ph--patio');

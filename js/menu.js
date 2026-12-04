@@ -77,11 +77,11 @@
   function paellaHTML(data) {
     var pa = data.paella, msg = encodeURIComponent(pa.whatsapp_message), url = 'https://wa.me/' + data.whatsapp + '?text=' + msg;
     return '<aside class="paella reveal" id="paella" aria-labelledby="paella-title">' +
-      '<svg class="paella-art" viewBox="0 0 160 124" fill="none" stroke="#12263F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<g class="steam" stroke="#B3262E" stroke-width="2"><path d="M60 52 C54 44 66 38 60 28"/><path d="M80 50 C74 42 86 34 80 22"/><path d="M100 52 C94 44 106 38 100 28"/></g>' +
+      '<svg class="paella-art" viewBox="0 0 160 124" fill="none" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<g class="steam" stroke="#E4B04A" stroke-width="2"><path d="M60 52 C54 44 66 38 60 28"/><path d="M80 50 C74 42 86 34 80 22"/><path d="M100 52 C94 44 106 38 100 28"/></g>' +
         '<ellipse cx="80" cy="80" rx="60" ry="17"/><ellipse cx="80" cy="80" rx="49" ry="11"/>' +
         '<path d="M20 82 C23 103 50 113 80 113 C110 113 137 103 140 82"/><path d="M20 78 H5 M140 78 H155"/>' +
-        '<g fill="#B3262E" stroke="none"><circle cx="62" cy="78" r="2.6"/><circle cx="96" cy="82" r="2.6"/><circle cx="80" cy="84" r="2.2"/><circle cx="108" cy="77" r="2"/></g>' +
+        '<g fill="#9E2A2B" stroke="none"><circle cx="62" cy="78" r="2.6"/><circle cx="96" cy="82" r="2.6"/><circle cx="80" cy="84" r="2.2"/><circle cx="108" cy="77" r="2"/></g>' +
         '<g stroke-width="1.6"><path d="M52 83 l5 -2 M70 76 l5 2 M86 77 l5 -2 M115 83 l-5 -1"/></g>' +
       '</svg>' +
       '<div class="paella-copy"><h3 id="paella-title">' + esc(pa.title) + '</h3>' +
@@ -161,18 +161,11 @@
     gsap.fromTo('.carta-paper', { y: 120, opacity: 0 }, { y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: '#menu', start: 'top 88%', end: 'top 38%', scrub: true } });
 
     // 🍷 el nivel de vino sube de 0 a 100 % mientras se baja por las categorías;
-    //    la misma pasada decide qué categoría está activa (se calcula por posición, así un scroll muy rápido no la desincroniza)
-    var etiqueta = $('#glass-cat'), lista = gsap.utils.toArray('.cat'), actual = '';
-    function categoriaActiva() {
-      var linea = window.innerHeight * 0.55, nombre = lista[0].dataset.cat;
-      lista.forEach(function (c) { if (c.getBoundingClientRect().top < linea) nombre = c.dataset.cat; });
-      if (nombre !== actual) { actual = nombre; etiqueta.textContent = nombre; }
-    }
+    //    (sin etiqueta junto a la copa: el título de cada categoría aparece una sola vez)
     ScrollTrigger.create({
       trigger: cats, start: 'top 65%', end: 'bottom 80%', scrub: 0.6,
       onUpdate: function (self) { nivel(self.progress); }
     });
-    ScrollTrigger.create({ trigger: cats, start: 'top bottom', end: 'bottom top', onUpdate: categoriaActiva, onRefresh: categoriaActiva });
 
     // ✨ cada categoría entra con un fundido suave y su filete rojo se dibuja de izquierda a derecha
     gsap.utils.toArray('.cat').forEach(function (cat) {

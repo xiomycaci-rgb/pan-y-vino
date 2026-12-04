@@ -35,10 +35,10 @@ Ya no hay escena de scroll ni arco con la puerta (la puerta con el arco de flore
 - Con `prefers-reduced-motion` todo aparece ya en su estado final.
 
 ## Pendiente de validar con el cliente (Hero e Historia)
-Frase de apoyo del Hero · textos de los momentos 1 y 3 · datos y foto del dueño · pies de foto (ahora en inglés: Hall / Patio / Entrance).
+Frase de apoyo del Hero · textos de los momentos 1 y 3 · datos y foto del dueño · pies de foto (en inglés: Hall / Courtyard).
 
 ## Sección 3 · La Carta & Maridajes (`#menu`)
-Papel crema (#F6EBD7) con franjas mostaza. Para el papel mostaza completo de la carta impresa, cambiar `--papel` y `--franja` al principio del bloque "SECCIÓN 3" de `css/style.css`.
+Tarjeta petróleo `#0B2229` con textos crema `#F5EFE6` / `#D8CFC0`; acentos vino `#9E2A2B` y dorado `#E4B04A`. Los colores son variables (`--papel`, `--crema`, `--crema2`, `--vino`, `--oro`) al principio del bloque "SECCIÓN 3" de `css/style.css`.
 - Escritorio: copa fija a la izquierda y categorías a la derecha. El nivel de vino sube con el scroll (`clip-path`). En móvil la copa queda pequeña y fija arriba.
 - Cada categoría entra con fundido y su filete rojo se dibuja de izquierda a derecha.
 - Maridajes: cada plato con punto de color (blanco, tinto, rosado, espumoso, dulce). Al tocarlo, o al pasar el mouse en escritorio, se despliega la nota. **Hasta tener la carta de vinos** se usa la línea general de cada categoría (ceviche y ensaladas con blancos, parrilla con tintos, postres con dulces o espumosos); tapas y sandwiches no llevan punto. No hay etiquetas inventadas.
@@ -71,7 +71,7 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 
 ## v7 · Historia, galería y Hero
 - **Texto bajo la ilustración**: párrafo "Tucked inside Tallinn's Old Town at Pikk 34…" (`.m1-text__body` en index.html).
-- **Galería editorial**: HALL grande (radius 16px) + PATIO como postal encima (`rotate: -2deg`), sin ENTRANCE. Parallax en `construirHistoria()` con `data-travel` (HALL 36 · cita 95 · PATIO 170). La frase flota sobre el cruce.
+- **Galería**: HALL arriba a la izquierda y COURTYARD más abajo a la derecha, sin marco ni rotación (`border-radius: 14px`, sombra profunda). La frase va en su propio bloque bajo el HALL, sin tocar ninguna foto. Entrada con subida suave + opacidad (`construirHistoria()`); parallax con `data-travel` (HALL 30 · COURTYARD 90).
 - **Botones del Hero**: "See the menu" + "Reserve" (`data-reserve`). CTA "Reserve a table" al final de Our story.
 - **Luz del cursor**: ahora ágil (`LERP = 0.4`), más pequeña, y se ve el cursor normal. Para quitarla: `CURSOR_VELA = false` en js/main.js.
 
@@ -85,3 +85,8 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 
 ## v10 · Chatbot: chips 2×2 y botones
 - Chips en 2 filas (2+2). "Book a table now" y las palabras book/reserve/mesa/reservar cierran el chat y abren el drawer. Botón rojo "Reserve a table →" en catas, saludos y respaldo; "Explore the Menu ↓" (scroll suave a #menu) en menú/maridaje.
+
+## v11 · Correcciones visuales
+- Hero: velo `rgba(9, 23, 28, .62)` + sombra radial suave tras el bloque central.
+- Galería sin marco blanco ni rotación; `Patio` → `Courtyard`.
+- Menú: tarjeta petróleo con texto crema; eliminada la etiqueta que duplicaba `FROM THE GRILL`; corregida una llave `}` suelta que anulaba los estilos de `.carta`.
