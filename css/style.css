@@ -359,7 +359,7 @@ html.menu-open #site-header { transform: none; background: transparent; border-b
 
 /* ════════════════════════════════════════════════════════
    🍷 SECCIÓN 3 · LA CARTA & MARIDAJES
-   🎨 Fondo petróleo #0E2B33 · tarjeta marfil #F7F3EB · textos #13262E · precios y detalles en vino #9E2A2B
+   🎨 Fondo var(--noche) #0E1F2F · tarjeta marfil #F7F3EB · textos #13262E · precios y detalles en vino #9E2A2B
    ════════════════════════════════════════════════════════ */
 .carta {
   --papel: #F7F3EB;           /* 📜 tarjeta marfil */
@@ -370,7 +370,7 @@ html.menu-open #site-header { transform: none; background: transparent; border-b
   --linea: rgba(19, 38, 46, .2);
   --cond: 'Oswald', 'Arial Narrow', 'Roboto Condensed', Impact, sans-serif;
   --stick-top: 120px;
-  position: relative; background: #0E2B33; padding: clamp(3rem, 8vw, 7rem) clamp(12px, 4vw, 56px) clamp(4rem, 9vw, 8rem);
+  position: relative; background: var(--noche); padding: clamp(3rem, 8vw, 7rem) clamp(12px, 4vw, 56px) clamp(4rem, 9vw, 8rem);
 }
 html.hdr-off .carta, html.hdr-off .carta-glass { --stick-top: 120px; }
 
