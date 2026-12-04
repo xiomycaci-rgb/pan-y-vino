@@ -4,7 +4,7 @@ Web estática (sin build). Sube TODO el contenido de esta carpeta a GitHub y con
 
 - `index.html` · estructura
 - `css/style.css` · estilos y colores (variables al principio)
-- `js/main.js` · animaciones del Hero y La Historia (bloque CONFIG al principio para tiempos, zoom y bombillas)
+- `js/main.js` · intro del brindis, Hero y La Historia (bloque CONFIG al principio para los tiempos de la intro)
 - `js/reserve.js` · panel lateral de reservas (bloque CONFIG al principio: días abiertos, horas, ambientes, dirección)
 - `css/reserve.css` · estilos del panel y del pase de reserva
 - `js/menu.js` · La Carta: pinta el menú desde `data/menu.json` y anima la copa
@@ -14,12 +14,17 @@ Web estática (sin build). Sube TODO el contenido de esta carpeta a GitHub y con
 - `js/vendor/` · GSAP (incluido, no necesita internet)
 - `img/` · fotos en WebP, logo y `textil.svg` (patrón andino de la franja)
 
-## Sección 1 · Hero
-Es el estado final de la escena de entrada (el arco que se abre).
-- H1: logo + "Peruvian wine bar in Tallinn" (texto visible y para SEO).
-- Frase de apoyo (placeholder a validar con el dueño): clase `.support` en `index.html`.
+## Sección 1 · Entrada y Hero: el brindis y el salón
+Ya no hay escena de scroll ni arco con la puerta (la puerta con el arco de flores vive ahora en La Historia / El lugar).
+- **Intro del brindis (2,5 s)**: overlay `#intro` en `index.html` + bloque "INTRO" de `js/main.js`. Los tiempos están en `CONFIG` (dibujo 0–0,4 s, inclinación 0,4–1,4 s, clink a 1,4 s, onda 1,4–2,5 s). Colores en las variables `--intro-*` de `css/style.css` (#0E2B33 fondo, #F5EFE6 trazo, #E4B04A destello, #9E2A2B onda).
+- **La onda**: tres círculos con `clip-path` (rojo vino, línea dorada fina, azul noche) más el círculo del Hero, con retrasos de 0 / 80 / 160 / 240 ms (`retrasos` en `CONFIG`). Sin filtros SVG.
+- **El Hero ya está cargado debajo** (H1, frase y botones en el HTML, sin `display:none`); la onda solo lo descubre.
+- **Skip** arriba a la derecha. Visita repetida en la misma sesión: se salta la intro (`sessionStorage`). Con `prefers-reduced-motion`: sin copas, el Hero entra con un fundido de 0,3 s. El scroll solo está bloqueado mientras dura la intro.
+- Si la foto del salón no ha cargado a los 2,5 s, la onda ocurre igual y la foto entra con un fundido.
+- **Header**: aparece al terminar la intro (con Reserve). El logo pequeño aparece cuando el logo grande del Hero sale de pantalla.
+- H1: logo + "Peruvian wine bar in Tallinn". Frase de apoyo (placeholder a validar con el dueño): clase `.support`.
 - Fondo: salón con velo azul noche 45 %, Ken Burns 1,05 → 1,12 en 30 s (`@keyframes kenburns`), halos de luz de vela con CSS (`.halo`, posición en `data-x` / `data-y` / `data-s`).
-- Cursor de vela (solo escritorio con mouse): bloque "CURSOR DE VELA" en `main.js` (`LERP = 0.12`, `RADIO`). En móvil se desactiva y queda el parpadeo ambiente; la foto se centra en las velas.
+- Cursor de vela (solo escritorio con mouse): bloque "CURSOR DE VELA" en `main.js` (`LERP = 0.12`, `RADIO`). En móvil queda el parpadeo ambiente y la foto se centra en las velas.
 - Indicador de scroll: gota de vino que cae por una línea fina.
 
 ## Sección 2 · La Historia / El lugar (`#story`)
