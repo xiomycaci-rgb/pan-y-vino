@@ -8,16 +8,14 @@
 
   /* ───────────── ⚙️ CONFIG (tiempos de la intro, en segundos) ───────────── */
   var CONFIG = {
-    dibujo: 0.4,              // 0,0–0,4 s: las copas se dibujan solas y aparece PAN Y VINO
-    inclinacion: 14,          // grados que se inclina cada copa
-    brindisIni: 0.4,          // 0,4–1,4 s: las copas se inclinan una hacia la otra
-    brindisFin: 1.4,          // 1,4 s: el clink (sacudida de 80 ms + destello dorado)
-    ondaIni: 1.4,             // 1,4–2,5 s: la onda descubre el Hero
-    ondaDur: 0.86,            // duración de cada círculo de la onda
-    retrasos: { vino: 0, oro: 0.08, noche: 0.16, salon: 0.24 },   // 🌊 retraso de cada círculo (rojo vino, dorado, azul noche, salón)
-    origenIzq: '95.9 300',    // 📍 base de cada copa (punto de giro, en unidades del SVG)
-    origenDer: '304.1 300',
-    anilloOro: 2.5,           // ✨ grosor de la línea dorada de la onda (px)
+    dibujo: 0.5,              // 0,0–0,5 s: pan, copa y etiqueta se dibujan
+    panIni: 0.3, panFin: 1.2, // 0,3–1,2 s: el pan se parte
+    separacion: 7,            // unidades del SVG que se separa cada mitad
+    vaporIni: 0.4,            // el vapor sube (3 hilos)
+    vinoIni: 0.6, vinoFin: 2.0, // 0,6–2,0 s: el vino cae y llena la copa
+    nivel: 170,               // altura final del vino dentro de la copa (SVG; menor = más lleno)
+    fadeIni: 2.1, fadeDur: 0.3, // 2,1 s: la ilustración y el texto se desvanecen
+    telonIni: 2.3, telonFin: 2.9, // 2,3–2,9 s: el telón se abre en dos hojas
     avisoSeg: 5               // 💧 si no hay scroll en estos segundos, se resalta el indicador
   };
 
@@ -101,40 +99,32 @@
   else { salonImg.addEventListener('load', marcarSalon); salonImg.addEventListener('error', marcarSalon); }
 
   /* ═══════════════════════════════════════════
-     🥂 INTRO · EL BRINDIS DE DOS COPAS (2,5 s)
-     0,0–0,4  copas dibujadas a trazo fino + texto PAN Y VINO
-     0,4–1,4  se inclinan ~14° una hacia la otra (ease-in-out)
-     1,4      clink: sacudida de 80 ms + destello dorado (solo visual, sin sonido)
-     1,4–2,5  onda circular: rojo vino, línea dorada fina, azul noche y por último el Hero (clip-path)
+     🍞🍷 INTRO · PAN Y VINO (2,9 s)
+     0,0–1,2  el pan se parte y suben 3 hilos de vapor
+     0,6–2,0  un hilo de vino cae y llena la copa (onda suave en la superficie)
+     2,1      ilustración y texto se desvanecen (0,3 s)
+     2,3–2,9  telón en dos hojas (arriba sube, abajo baja), cubic-bezier(0.76, 0, 0.24, 1)
      ═══════════════════════════════════════════ */
   var yaVisto = html.classList.contains('seen');
-  var introTl = null, introFin = false, cx = 0, cy = 0, rMax = 0;
-  var ondas = { vino: $('.wave--vino'), oro: $('.wave--oro'), noche: $('.wave--noche') };
+  var introTl = null, introFin = false;
 
-  function medirContacto() {                                      // 📍 punto donde se tocan los bordes de las copas
-    var b = $('.intro-contact').getBoundingClientRect();
-    cx = b.left + b.width / 2; cy = b.top + b.height / 2;
-    rMax = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + 8;
-  }
-  function recortar(el, valor) { el.style.clipPath = valor; el.style.webkitClipPath = valor; }
-  function disco(r) { return 'circle(' + Math.max(0, r) + 'px at ' + cx + 'px ' + cy + 'px)'; }
-  function circulo(r) { return 'M' + (cx - r) + ' ' + cy + 'A' + r + ' ' + r + ' 0 1 0 ' + (cx + r) + ' ' + cy + 'A' + r + ' ' + r + ' 0 1 0 ' + (cx - r) + ' ' + cy + 'Z'; }
-
-  var R = { vino: 0, oro: 0, noche: 0, salon: 0 };
-  function pintarOnda() {
-    recortar(ondas.vino, disco(R.vino));
-    recortar(ondas.noche, disco(R.noche));
-    recortar(ondas.oro, R.oro < 1 ? disco(0) : "path(evenodd,'" + circulo(R.oro + CONFIG.anilloOro) + circulo(R.oro) + "')");   // anillo fino, no disco
-    recortar(scene, disco(R.salon));                              // el Hero se descubre dentro del último círculo
+  function bezier(x1, y1, x2, y2) {                               // cubic-bezier() de CSS como función de easing
+    function f(t, a, b) { return 3 * a * (1 - t) * (1 - t) * t + 3 * b * (1 - t) * t * t + t * t * t; }
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var lo = 0, hi = 1, t = x;
+      for (var i = 0; i < 30; i++) { t = (lo + hi) / 2; if (f(t, x1, x2) < x) lo = t; else hi = t; }
+      return f(t, y1, y2);
+    };
   }
 
   function terminarIntro() {
     if (introFin) return; introFin = true;
     if (introTl) { introTl.kill(); introTl = null; }
     try { sessionStorage.setItem('pyv-seen', '1'); } catch (e) {}
-    scene.style.clipPath = 'none'; scene.style.webkitClipPath = 'none';
     intro.style.visibility = 'hidden';
-    html.classList.remove('intro-on', 'is-loading');              // se desbloquea el scroll (solo estuvo bloqueado 2,5 s)
+    skip.style.display = 'none';
+    html.classList.remove('intro-on', 'is-loading');              // se desbloquea el scroll (solo estuvo bloqueado durante la intro)
     html.classList.add('intro-done');
     heroListo = true;                                             // 🕯️ ya puede vivir el cursor de vela
     prepararAviso();
@@ -143,35 +133,37 @@
 
   function iniciarIntro() {
     if (yaVisto) { html.classList.add('intro-done'); heroListo = true; prepararAviso(); return; }   // visita repetida: sin intro
-    if (reduceMotion) {                                           // ♿ sin copas: el Hero entra con un fundido de 0,3 s
-      scene.style.clipPath = 'none'; scene.style.webkitClipPath = 'none';
+    if (reduceMotion) {                                           // ♿ sin animación: el Hero entra con un fundido de 0,3 s
       gsap.fromTo(scene, { opacity: 0 }, { opacity: 1, duration: 0.3, onComplete: terminarIntro });
       intro.style.visibility = 'hidden';
       return;
     }
-    medirContacto(); pintarOnda();
-    var spark = $('.intro-spark');
-    spark.style.left = cx + 'px'; spark.style.top = cy + 'px'; spark.style.marginTop = '-110px';
-
+    var C = CONFIG, suave = bezier(0.76, 0, 0.24, 1);
     var tl = introTl = gsap.timeline({ defaults: { ease: 'none' }, onComplete: terminarIntro });
-    // 0,0–0,4 · se dibujan las copas y aparece el nombre debajo
-    tl.to('.intro-glasses .draw', { strokeDashoffset: 0, duration: 0.3, ease: 'power1.inOut', stagger: 0.009 }, 0);
-    tl.to('.intro-name', { opacity: 1, duration: 0.3 }, 0.1);
-    // 0,4–1,4 · se inclinan una hacia la otra hasta tocarse
-    tl.to('.gl--l', { rotation: CONFIG.inclinacion, svgOrigin: CONFIG.origenIzq, duration: CONFIG.brindisFin - CONFIG.brindisIni, ease: 'power2.inOut' }, CONFIG.brindisIni);
-    tl.to('.gl--r', { rotation: -CONFIG.inclinacion, svgOrigin: CONFIG.origenDer, duration: CONFIG.brindisFin - CONFIG.brindisIni, ease: 'power2.inOut' }, CONFIG.brindisIni);
-    // 1,4 · el brindis: micro-sacudida de 80 ms y destello dorado en el punto de contacto
-    tl.to('.intro-glasses', { x: 4, duration: 0.02, repeat: 3, yoyo: true }, CONFIG.brindisFin);
-    tl.fromTo(spark, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.2, duration: 0.12, ease: 'power2.out' }, CONFIG.brindisFin);
-    tl.to(spark, { opacity: 0, scale: 2.1, duration: 0.4, ease: 'power1.out' }, CONFIG.brindisFin + 0.12);
-    // 1,4–2,5 · la onda: tres círculos + el Hero, con retrasos escalonados
-    ['vino', 'oro', 'noche', 'salon'].forEach(function (k) {
-      var v = { duration: CONFIG.ondaDur, ease: 'power2.inOut', onUpdate: pintarOnda };
-      v[k] = function () { return rMax; };
-      tl.to(R, v, CONFIG.ondaIni + CONFIG.retrasos[k]);
+    gsap.set('.liq-y', { y: 240 });
+    // 0,0–0,5 · se dibuja todo y aparece la etiqueta
+    tl.to('.intro-art .draw', { strokeDashoffset: 0, duration: C.dibujo, ease: 'power1.inOut', stagger: 0.012 }, 0);
+    tl.to('.intro-name', { opacity: 1, duration: 0.4 }, 0.1);
+    // 0,3–1,2 · el pan se parte: las dos mitades se separan unos píxeles
+    tl.to('.half--l', { x: -C.separacion, duration: C.panFin - C.panIni, ease: 'power2.out' }, C.panIni);
+    tl.to('.half--r', { x: C.separacion, duration: C.panFin - C.panIni, ease: 'power2.out' }, C.panIni);
+    // vapor: 3 hilos ondulados que suben
+    [].forEach.call(document.querySelectorAll('.steam'), function (s, i) {
+      var t0 = C.vaporIni + i * 0.1;
+      tl.fromTo(s, { y: 8, strokeDashoffset: 1 }, { y: -10, strokeDashoffset: 0, duration: 0.7, ease: 'power1.out' }, t0);
+      tl.to(s, { opacity: 0, duration: 0.5 }, t0 + 0.7);
     });
-
-    window.addEventListener('resize', function () { if (!introFin) { medirContacto(); pintarOnda(); } });
+    // 0,6–2,0 · el hilo de vino cae y la copa se llena
+    tl.to('.stream', { strokeDashoffset: 0, duration: 0.25, ease: 'power1.in' }, C.vinoIni);
+    tl.to('.stream', { strokeDashoffset: -1, duration: 0.2, ease: 'power1.out' }, C.vinoFin - 0.2);
+    tl.to('.liq-y', { y: C.nivel, duration: C.vinoFin - C.vinoIni - 0.1, ease: 'power2.out' }, C.vinoIni + 0.1);
+    tl.fromTo('.liq-w', { x: 0 }, { x: -60, duration: 0.7, ease: 'none', repeat: 3 }, C.vinoIni);   // onda en la superficie
+    // 2,1 · la ilustración y el texto se desvanecen
+    tl.to('.intro-stage', { opacity: 0, duration: C.fadeDur, ease: 'power1.out' }, C.fadeIni);
+    // 2,3–2,9 · telón en dos hojas: mitad superior sube, mitad inferior baja
+    tl.call(function () { skip.style.display = 'none'; }, null, C.telonIni);       // el Skip desaparece al abrirse el telón
+    tl.to('.cur--t', { yPercent: -101, duration: C.telonFin - C.telonIni, ease: suave }, C.telonIni);
+    tl.to('.cur--b', { yPercent: 101, duration: C.telonFin - C.telonIni, ease: suave }, C.telonIni);
   }
 
   skip.addEventListener('click', terminarIntro);                  // ⏭️ Skip: salta directo al Hero

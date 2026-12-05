@@ -16,10 +16,10 @@ Web estática (sin build). Sube TODO el contenido de esta carpeta a GitHub y con
 
 ## Sección 1 · Entrada y Hero: el brindis y el salón
 Ya no hay escena de scroll ni arco con la puerta (la puerta con el arco de flores vive ahora en La Historia / El lugar).
-- **Intro del brindis (2,5 s)**: overlay `#intro` en `index.html` + bloque "INTRO" de `js/main.js`. Los tiempos están en `CONFIG` (dibujo 0–0,4 s, inclinación 0,4–1,4 s, clink a 1,4 s, onda 1,4–2,5 s). Colores en las variables `--intro-*` de `css/style.css` (#0E2B33 fondo, #F5EFE6 trazo, #E4B04A destello, #9E2A2B onda).
+- **Intro Pan y Vino (2,9 s)**: overlay `#intro` en `index.html` + bloque "INTRO" de `js/main.js` (tiempos en `CONFIG`). Pan que se parte + vapor (0–1,2 s), hilo de vino que llena la copa (0,6–2,0 s), fundido a 2,1 s y telón en dos hojas 2,3–2,9 s con `cubic-bezier(0.76, 0, 0.24, 1)`. Colores en `--intro-*` de `css/style.css` (#0E1B2A telón, #F5EFE6 trazo, #9E2A2B vino).
 - **La onda**: tres círculos con `clip-path` (rojo vino, línea dorada fina, azul noche) más el círculo del Hero, con retrasos de 0 / 80 / 160 / 240 ms (`retrasos` en `CONFIG`). Sin filtros SVG.
 - **El Hero ya está cargado debajo** (H1, frase y botones en el HTML, sin `display:none`); la onda solo lo descubre.
-- **Skip** arriba a la derecha. Visita repetida en la misma sesión: se salta la intro (`sessionStorage`). Con `prefers-reduced-motion`: sin copas, el Hero entra con un fundido de 0,3 s. El scroll solo está bloqueado mientras dura la intro.
+- **Skip** abajo a la derecha, desaparece cuando se abre el telón. Visita repetida en la misma sesión: se salta la intro (`sessionStorage`). Con `prefers-reduced-motion`: sin animación, el Hero entra con un fundido de 0,3 s. El scroll solo está bloqueado mientras dura la intro.
 - Si la foto del salón no ha cargado a los 2,5 s, la onda ocurre igual y la foto entra con un fundido.
 - **Header**: aparece al terminar la intro (con Reserve). El logo pequeño aparece cuando el logo grande del Hero sale de pantalla.
 - H1: logo + "Peruvian wine bar in Tallinn". Frase de apoyo (placeholder a validar con el dueño): clase `.support`.

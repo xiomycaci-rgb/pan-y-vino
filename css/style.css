@@ -4,8 +4,8 @@
    ════════════════════════════════════════════════════════ */
 :root {
   --petroleo: #17505F;
-  /* 🥂 Colores de la intro del brindis */
-  --intro-bg: #0E2B33;      /* azul noche del fondo */
+  /* 🍞🍷 Colores de la intro */
+  --intro-bg: #0E1B2A;      /* azul marino noche del telón */
   --intro-trazo: #F5EFE6;   /* crema de las copas y del texto */
   --intro-oro: #E4B04A;     /* destello dorado */
   --intro-vino: #9E2A2B;    /* onda rojo vino */
@@ -26,46 +26,38 @@ img { display: block; max-width: 100%; }
 a { color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ─────────────  🥂 INTRO · EL BRINDIS (overlay visual, nunca display:none en el Hero)  ───────────── */
-#intro { position: fixed; inset: 0; z-index: 40; background: var(--intro-bg); pointer-events: none; overflow: hidden; }
+/* ─────────────  🍞🍷 INTRO · PAN Y VINO (overlay visual, nunca display:none en el Hero)  ───────────── */
+#intro { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
 html.seen #intro { visibility: hidden; }
-.intro-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.1rem, 3svh, 2rem); padding-bottom: 4svh; }
-.intro-glasses { width: min(66vw, 400px); height: auto; overflow: visible; }
-.intro-glasses .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }       /* se dibujan solas (stroke-dashoffset) */
+.cur { position: absolute; left: 0; right: 0; background: var(--intro-bg); will-change: transform; }   /* 🎭 telón en dos hojas */
+.cur--t { top: 0; height: calc(50% + 1px); }
+.cur--b { bottom: 0; height: calc(50% + 1px); }
+.intro-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.1rem, 3svh, 2rem); padding-bottom: 3svh; }
+.intro-art { width: min(82vw, 440px); height: auto; overflow: visible; }
+.intro-art .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro-art .steam { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; stroke-width: 1.5; }
+.intro-art .stream { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .intro-name {
   margin: 0; opacity: 0; color: var(--intro-trazo);
-  font: 500 clamp(.9rem, 2.3vw, 1.2rem)/1 var(--sans); letter-spacing: .52em; text-indent: .52em; text-transform: uppercase;
+  font: 500 clamp(.78rem, 2.1vw, 1.05rem)/1 var(--sans); letter-spacing: .42em; text-indent: .42em; text-transform: uppercase; text-align: center;
 }
-.intro-spark {                                                            /* ✨ destello dorado del brindis */
-  position: absolute; left: 50%; top: 40%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%;
-  opacity: 0; transform: scale(.2);
-  background: radial-gradient(circle, rgba(255, 244, 205, .95) 0%, rgba(228, 176, 74, .65) 22%, rgba(228, 176, 74, 0) 66%);
-}
-/* 🌊 la onda: tres capas con clip-path (sin filtros SVG, así va bien en Safari de iPhone) */
-.wave { position: absolute; inset: 0; clip-path: circle(0px at 50% 40%); -webkit-clip-path: circle(0px at 50% 40%); }
-.wave--vino { background: var(--intro-vino); }
-.wave--oro { background: var(--intro-oro); }
-.wave--noche { background: var(--intro-bg); }
 
-/* Mientras dura la intro: el Hero está cargado debajo pero recortado a cero; el header espera */
-html.intro-on #escena { z-index: 45; clip-path: circle(0px at 50% 40%); -webkit-clip-path: circle(0px at 50% 40%); }
+/* Mientras dura la intro: el header espera (el Hero ya está debajo, entero, listo para descubrirse) */
 html.intro-on #site-header { opacity: 0; visibility: hidden; }
 html.intro-done #site-header { animation: hdr-in .6s ease both; }
 @keyframes hdr-in { from { opacity: 0; } to { opacity: 1; } }
 /* 🛟 seguro por si el JavaScript falla: a los 4 s todo queda visible */
-html.intro-on #escena { animation: seguro-hero 0s linear 4s forwards; }
 html.intro-on #intro { animation: seguro-intro .3s ease 4s forwards; }
 html.intro-on #site-header { animation: seguro-header 0s linear 4s forwards; }
-@keyframes seguro-hero { to { clip-path: none; -webkit-clip-path: none; } }
 @keyframes seguro-intro { to { opacity: 0; visibility: hidden; } }
 @keyframes seguro-header { to { opacity: 1; visibility: visible; } }
 
-/* ⏭️ Skip: discreto, arriba a la derecha, solo mientras dura la intro */
+/* ⏭️ Skip: muy discreto, abajo a la derecha, solo mientras corre la animación (desaparece al abrirse el telón) */
 #skip {
-  position: fixed; z-index: 95; top: max(18px, env(safe-area-inset-top)); right: clamp(16px, 4vw, 48px);
+  position: fixed; z-index: 95; bottom: max(18px, env(safe-area-inset-bottom)); right: clamp(16px, 4vw, 48px);
   padding: .5rem .2rem; border: 0; background: transparent; cursor: pointer;
-  font: 500 .66rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: rgba(245, 239, 230, .75);
-  border-bottom: 1px solid rgba(245, 239, 230, .3);
+  font: 500 .62rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: rgba(245, 239, 230, .55);
+  border-bottom: 1px solid rgba(245, 239, 230, .25);
 }
 #skip:hover { color: var(--intro-oro); border-bottom-color: var(--intro-oro); }
 html:not(.intro-on) #skip { display: none; }
