@@ -26,25 +26,17 @@ img { display: block; max-width: 100%; }
 a { color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ─────────────  🧶 INTRO · EL TEJIDO ANDINO (overlay visual, nunca display:none en el Hero)  ───────────── */
-#intro { --T: clamp(56px, 12.5vmin, 128px); position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+/* ─────────────  🧶 INTRO · LA MANTA ANDINA (overlay visual, nunca display:none en el Hero)  ───────────── */
+#intro { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
 html.seen #intro { visibility: hidden; }
 .tw-bg { position: absolute; inset: 0; background: var(--intro-bg); }
-.tw-panel { position: absolute; inset: var(--T); border: 3px solid #F2B84B; background: var(--intro-bg); box-shadow: 0 0 0 3px var(--intro-bg); }   /* recuadro central con filo dorado */
-.tw { position: absolute; will-change: transform; border: 0 solid transparent; }   /* sin fondo: la cenefa aparece solo donde ya se tejió */
-.tw--t, .tw--b { left: 0; right: 0; height: var(--T); }
-.tw--t { top: 0; border-bottom-width: 4px; }
-.tw--b { bottom: 0; border-top-width: 4px; }
-.tw--l, .tw--r { top: var(--T); bottom: var(--T); width: var(--T); }
-.tw--l { left: 0; border-right-width: 4px; }
-.tw--r { right: 0; border-left-width: 4px; }
-.tw-in { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; }
-.tw--b .tw-in { flex-direction: column-reverse; }
-.tw--l .tw-in, .tw--r .tw-in { position: absolute; top: 0; left: 0; width: calc(100svh - 2 * var(--T)); height: calc(var(--T) - 4px); transform-origin: 0 0; }   /* barras laterales = la misma cenefa girada 90° */
-.tw--l .tw-in { transform: translateX(calc(var(--T) - 4px)) rotate(90deg); flex-direction: column-reverse; }
-.tw--r .tw-in { transform: translateX(calc(var(--T) - 4px)) rotate(90deg); }
-.tw-row { flex: 1 1 0; min-height: 0; width: 100%; will-change: clip-path; }
+.manta { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; will-change: transform; }
+.manta--l { left: 0; } .manta--r { left: 50%; }
+.manta-in { position: absolute; top: 0; height: 100%; width: 200%; display: flex; flex-direction: column; background: #FFF6E4; }   /* cada mitad contiene la manta entera; solo se ve su mitad */
+.manta--l .manta-in { left: 0; } .manta--r .manta-in { left: -100%; }
+.tw-row { min-height: 0; width: 100%; will-change: clip-path; }
 .tw-row svg { display: block; width: 100%; height: 100%; }
+.tw-panel { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 3px solid #E8B84B; background: var(--intro-bg); box-shadow: 0 0 0 5px #FFF6E4, 0 22px 60px rgba(0, 0, 0, .35); }   /* cuadro central con filo dorado */
 .tw-sign { position: absolute; left: 0; top: 0; width: 0; height: 0; line-height: 0;
   --p: -14; -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1%), transparent calc(var(--p) * 1% + 14%)); mask-image: linear-gradient(90deg, #000 calc(var(--p) * 1%), transparent calc(var(--p) * 1% + 14%)); }
 .tw-sign img { width: 100%; height: auto; filter: drop-shadow(0 2px 16px rgba(0, 0, 0, .35)); }

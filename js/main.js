@@ -8,20 +8,27 @@
 
   /* ───────────── ⚙️ CONFIG (tiempos de la intro, en segundos) ───────────── */
   var CONFIG = {
-    tejidoIni: 0.0, tejidoFin: 1.2,    // 0,0–1,2 s: las 4 cenefas se tejen desde los bordes (cada fila se desliza, alternando sentido)
-    panelIni: 0.9,                     // el filo dorado del recuadro central aparece
-    firmaIni: 1.1, firmaFin: 2.0,      // 1,1–2,0 s: la firma "Pan y Vino" se escribe (revelado fluido de izquierda a derecha)
-    aperturaIni: 2.0, aperturaFin: 2.8,// 2,0–2,8 s: el marco se desliza fuera de la pantalla y se ve el salón; la firma se queda
-    textoIni: 2.1,                     // subtítulo, frase y botones emergen (uno tras otro, 0,1 s de diferencia)
+    tejidoIni: 0.0, tejidoFin: 1.2,    // 0,0–1,2 s: la manta se teje a pantalla completa (ondas horizontales, hilo a hilo)
+    firmaIni: 0.3, firmaFin: 1.5,      // 0,3–1,5 s: al mismo tiempo, la firma "Pan y Vino" se dibuja en tinta blanca dentro del cuadro
+    aperturaIni: 2.1, aperturaFin: 2.95,// 2,1 s: la manta se descorre desde el centro hacia izquierda y derecha; la firma se queda
+    textoIni: 2.35,                    // subtítulo, frase y botones emergen (uno tras otro, 0,1 s de diferencia)
+    cuadro: 340,                       // lado mínimo del cuadro verde petróleo (px); crece lo justo si la firma no cabe
     avisoSeg: 5                        // 💧 si no hay scroll en estos segundos, se resalta el indicador
   };
-  // 🎨 Colores de la cenefa (de fuera hacia dentro): [tipo, color 1, color 2]
-  var CENEFA = [
-    ['diamantes', '#E8325A', '#F6B83D'],   // rojo
-    ['zigzag',    '#E8325A', '#B83A8C'],   // rojo + magenta
-    ['triangulos','#F58220', '#F6B83D'],   // naranja + mostaza
-    ['damero',    '#6F8F5B', '#3B8EA5'],   // verde salvia + azul
-    ['diamantes', '#B83A8C', '#8DA67A']    // magenta + salvia
+  // 🎨 Franjas de la manta, de arriba hacia el centro (se espeja hacia abajo): [tipo, color 1, color 2, grosor relativo]
+  var MANTA = [
+    ['liso',      '#E8B84B', null,      0.22],
+    ['diamantes', '#E8325A', '#F6B83D', 1.3],
+    ['zigzag',    '#E8325A', '#B83A8C', 1],
+    ['liso',      '#F6B83D', null,      0.36],
+    ['soles',     '#F58220', '#E8325A', 1.7],
+    ['triangulos','#F58220', '#F6B83D', 1],
+    ['liso',      '#8DA67A', null,      0.36],
+    ['damero',    '#6F8F5B', '#3B8EA5', 1],
+    ['diamantes', '#B83A8C', '#8DA67A', 1.3],
+    ['liso',      '#E8B84B', null,      0.22],
+    ['zigzag',    '#3B8EA5', '#8DA67A', 1],
+    ['soles',     '#B83A8C', '#F58220', 1.9]      // franja central (queda detrás del cuadro)
   ];
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -104,11 +111,10 @@
   else { salonImg.addEventListener('load', marcarSalon); salonImg.addEventListener('error', marcarSalon); }
 
   /* ═══════════════════════════════════════════
-     🧶 INTRO · EL TEJIDO ANDINO (2,8 s)
-     0,0–1,2  las cuatro cenefas andinas se tejen desde los bordes alrededor del recuadro verde petróleo
-     1,1–2,0  la firma "Pan y Vino" se escribe en el centro
-     2,0–2,8  el marco se desliza hacia fuera (se abre la escena: salón con velas); la firma queda anclada
-              y debajo emergen subtítulo, frase y botones
+     🧶 INTRO · LA MANTA ANDINA (3,0 s)
+     0,0–1,2  la manta andina se teje a pantalla completa (franjas con rombos, zigzags y soles) mientras
+              la firma "Pan y Vino" se dibuja en el cuadro central
+     2,1–2,95 la manta se descorre desde el centro (dos mitades); la firma queda anclada; emergen subtítulo y botones
      ═══════════════════════════════════════════ */
   var yaVisto = html.classList.contains('seen');
   var introTl = null, introFin = false;
@@ -137,29 +143,35 @@
     ScrollTrigger.refresh();
   }
 
-  /* 🧵 Una fila de cenefa: SVG con un motivo que se repite (tile de 48×24, escalado a la altura de la fila) */
-  function filaTejido(tipo, c1, c2, alto, id) {
+  /* 🧵 Una franja de la manta: SVG con un motivo que se repite (tile de 48×24, escalado a la altura de la franja) */
+  function filaManta(tipo, c1, c2, alto, id) {
     var crema = '#FFF6E4', t = '';
+    if (tipo === 'liso') return '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="100%" height="100%" fill="' + c1 + '"/></svg>';
     if (tipo === 'diamantes') [0, 24].forEach(function (dx) {
       t += '<g transform="translate(' + dx + ' 0)"><path d="M12 1.5L22.5 12 12 22.5 1.5 12Z" fill="' + c1 + '"/><path d="M12 6.5L17.5 12 12 17.5 6.5 12Z" fill="' + crema + '"/><rect x="10.3" y="10.3" width="3.4" height="3.4" fill="' + c2 + '"/></g>';
     });
-    else if (tipo === 'zigzag') t = '<path d="M0 16L12 4 24 16 36 4 48 16" stroke="' + c1 + '" stroke-width="4.2" fill="none" stroke-linejoin="miter"/><path d="M0 22L12 10 24 22 36 10 48 22" stroke="' + c2 + '" stroke-width="2.6" fill="none"/>';
+    else if (tipo === 'zigzag') t = '<path d="M0 16L12 4 24 16 36 4 48 16" stroke="' + c1 + '" stroke-width="4.2" fill="none"/><path d="M0 22L12 10 24 22 36 10 48 22" stroke="' + c2 + '" stroke-width="2.6" fill="none"/>';
     else if (tipo === 'triangulos') t = '<path d="M0 24L12 3 24 24ZM24 24L36 3 48 24Z" fill="' + c1 + '"/><path d="M6 3H18L12 13ZM30 3H42L36 13Z" fill="' + c2 + '"/>';
+    else if (tipo === 'soles') [0, 24].forEach(function (dx) {
+      t += '<g transform="translate(' + (dx + 12) + ' 12)"><circle r="3.4" fill="' + c1 + '"/><circle r="10.6" fill="none" stroke="' + c1 + '" stroke-width=".9"/>';
+      for (var k = 0; k < 8; k++) { var a = k * Math.PI / 4, x1 = Math.cos(a) * 5.4, y1 = Math.sin(a) * 5.4, x2 = Math.cos(a) * 9, y2 = Math.sin(a) * 9; t += '<path d="M' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'L' + x2.toFixed(2) + ' ' + y2.toFixed(2) + '" stroke="' + c2 + '" stroke-width="2.4" stroke-linecap="round"/>'; }
+      t += '</g>';
+    });
     else for (var r = 0; r < 4; r++) for (var c = 0; c < 8; c++) t += '<rect x="' + c * 6 + '" y="' + r * 6 + '" width="6" height="6" fill="' + ((r + c) % 2 ? c2 : c1) + '"/>';
     return '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><defs><pattern id="' + id + '" width="48" height="24" patternUnits="userSpaceOnUse" patternTransform="scale(' + (alto / 24) + ')">' + t + '</pattern></defs>' +
            '<rect width="100%" height="100%" fill="' + crema + '"/><rect width="100%" height="100%" fill="url(#' + id + ')"/></svg>';
   }
 
-  function construirTejido() {
-    var filas = [];
-    [].forEach.call(document.querySelectorAll('#intro .tw'), function (tw, b) {
-      var cont = tw.querySelector('.tw-in');
-      if (tw.classList.contains('tw--l') || tw.classList.contains('tw--r')) cont.style.width = tw.clientHeight + 'px';   // largo de la barra lateral = alto libre
-      var alto = ((tw.classList.contains('tw--t') || tw.classList.contains('tw--b')) ? tw.clientHeight - 4 : tw.clientWidth - 4) / CENEFA.length;
-      CENEFA.forEach(function (f, i) {
-        var d = document.createElement('div'); d.className = 'tw-row';
-        d.innerHTML = filaTejido(f[0], f[1], f[2], alto, 'tw' + b + '_' + i);
-        cont.appendChild(d); filas.push({ el: d, banda: b, i: i });
+  function construirManta() {                                     // devuelve las filas de ambas mitades (animan juntas, así la manta se ve continua)
+    var lista = MANTA.concat(MANTA.slice(0, -1).reverse());       // espejo: el centro de la pantalla queda en la franja central
+    var total = lista.reduce(function (s, f) { return s + f[3]; }, 0), filas = [];
+    [].forEach.call(document.querySelectorAll('#intro .manta-in'), function (cont, m) {
+      var divs = lista.map(function (f) {                         // 1.º se crean todas las franjas (así cada una mide su altura real)…
+        var d = document.createElement('div'); d.className = 'tw-row'; d.style.flex = f[3] + ' 1 0'; cont.appendChild(d); return d;
+      });
+      lista.forEach(function (f, i) {                             // …2.º se dibuja el motivo de cada una a su escala
+        divs[i].innerHTML = filaManta(f[0], f[1], f[2], divs[i].clientHeight, 'mt' + m + '_' + i);
+        filas.push({ el: divs[i], i: i, n: lista.length });
       });
     });
     return filas;
@@ -172,37 +184,34 @@
       intro.style.visibility = 'hidden';
       return;
     }
-    var C = CONFIG, suave = bezier(0.76, 0, 0.24, 1);
-    var filas = construirTejido();
+    var C = CONFIG, suave = bezier(0.76, 0, 0.24, 1), telar = bezier(0.22, 1, 0.36, 1);
+    var filas = construirManta();
 
-    // ✍️ la firma de la intro se coloca exactamente donde está la del Hero (que espera invisible y toma el relevo al final)
-    var r = logoWrap.getBoundingClientRect(), firma = $('.tw-sign');
+    // ✍️ firma y cuadro: la firma de la intro queda exactamente sobre la del Hero (que espera invisible y toma el relevo al final);
+    //    el cuadro verde petróleo se centra en la firma visible
+    var r = logoWrap.getBoundingClientRect(), firma = $('.tw-sign'), cuadro = $('.tw-panel');
     firma.style.left = r.left + 'px'; firma.style.top = r.top + 'px'; firma.style.width = r.width + 'px'; firma.style.height = r.height + 'px';
+    var vx = r.left + r.width * (10 + 781) / 2 / 957, vy = r.top + r.height * (27 + 624) / 2 / 660, vw = r.width * 771 / 957;   // centro y ancho de la tinta visible
+    var W = window.innerWidth, lado = Math.min(Math.max(C.cuadro, vw + 56), W - 28);
+    cuadro.style.width = cuadro.style.height = lado + 'px'; cuadro.style.left = Math.min(Math.max(vx - lado / 2, 14), W - 14 - lado) + 'px'; cuadro.style.top = (vy - lado / 2) + 'px';
     gsap.set(logoWrap, { opacity: 0 });
     gsap.set(['.tagline', '.support', '.ctas'], { opacity: 0, y: 14 });
 
     var tl = introTl = gsap.timeline({ defaults: { ease: 'none' }, onComplete: terminarIntro });
-    // 0,0–1,2 · tejido: cada fila se despliega desde el borde, una hacia la derecha y la siguiente hacia la izquierda
-    var dur = 0.55, orden = [0, 2, 1, 3];                         // arriba, derecha, abajo, izquierda (según el orden del HTML: t, b, l, r)
-    gsap.set(filas.map(function (f) { return f.el; }), { clipPath: function (k) { var f = filas[k]; return (f.i % 2 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'); } });
-    var inicioBanda = [0.0, 0.2, 0.3, 0.1];                      // t, b, l, r
-    filas.forEach(function (f) {
-      var t0 = C.tejidoIni + inicioBanda[f.banda] + f.i * 0.065;
-      tl.to(f.el, { clipPath: 'inset(0% 0% 0% 0%)', duration: dur, ease: 'power2.out' }, t0);
-    });
-    tl.to('.tw', { borderColor: '#F2B84B', duration: 0.3 }, C.panelIni);                       // filo dorado de la cenefa
-    tl.fromTo('.tw-panel', { opacity: 0 }, { opacity: 1, duration: C.tejidoFin - C.panelIni, ease: 'power1.out' }, C.panelIni);
-    // 1,1–2,0 · la firma se escribe (revelado suave con máscara)
+    // 0,0–1,2 · la manta se teje en ondas: cada franja se desliza (una hacia la derecha, la siguiente hacia la izquierda), de arriba abajo
+    var dur = 0.72, paso = (C.tejidoFin - C.tejidoIni - dur) / (filas[0].n - 1);
+    gsap.set(filas.map(function (f) { return f.el; }), { clipPath: function (k) { return filas[k].i % 2 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'; } });
+    filas.forEach(function (f) { tl.to(f.el, { clipPath: 'inset(0% 0% 0% 0%)', duration: dur, ease: telar }, C.tejidoIni + f.i * paso); });
+    tl.fromTo(cuadro, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: telar }, 0.15);
+    // 0,3–1,5 · a la vez, la firma se dibuja en tinta blanca (revelado fluido con máscara)
     tl.fromTo(firma, { '--p': -14 }, { '--p': 100, duration: C.firmaFin - C.firmaIni, ease: 'power1.inOut' }, C.firmaIni);
-    // 2,0–2,8 · el marco se desliza fuera y el salón queda a la vista
+    // 2,1 · la manta se descorre desde el centro; el Skip desaparece apenas empieza a abrirse
     var ap = C.aperturaFin - C.aperturaIni;
-    tl.call(function () { skip.style.display = 'none'; }, null, C.aperturaFin - 0.001);
-    tl.to('.tw--t', { yPercent: -105, duration: ap, ease: suave }, C.aperturaIni);
-    tl.to('.tw--b', { yPercent: 105, duration: ap, ease: suave }, C.aperturaIni);
-    tl.to('.tw--l', { xPercent: -105, duration: ap, ease: suave }, C.aperturaIni);
-    tl.to('.tw--r', { xPercent: 105, duration: ap, ease: suave }, C.aperturaIni);
-    tl.to('.tw-panel', { opacity: 0, duration: 0.45, ease: 'power1.out' }, C.aperturaIni);
-    tl.to('.tw-bg', { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, C.aperturaIni);
+    tl.call(function () { skip.style.display = 'none'; }, null, C.aperturaIni);
+    tl.set('.tw-bg', { opacity: 0 }, C.aperturaIni);
+    tl.to('.manta--l', { xPercent: -101, duration: ap, ease: suave }, C.aperturaIni);
+    tl.to('.manta--r', { xPercent: 101, duration: ap, ease: suave }, C.aperturaIni);
+    tl.to(cuadro, { opacity: 0, scale: 1.04, duration: 0.45, ease: 'power1.out' }, C.aperturaIni);
     // la firma NO se mueve ni se desvanece; debajo emergen subtítulo, frase y botones
     ['.tagline', '.support', '.ctas'].forEach(function (s, i) {
       tl.to(s, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, C.textoIni + i * 0.1);
