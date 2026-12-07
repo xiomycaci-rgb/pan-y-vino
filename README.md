@@ -94,3 +94,8 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 ## v12 · Menú editorial
 - `#menu`: fondo `var(--noche)` = `#0E1F2F` (idéntico a Story y body) y tarjeta marfil `#F7F3EB` con texto `#13262E`; precios y detalles en vino `#9E2A2B`.
 - Copa `sticky` (`top: 120px` en escritorio) cuyo nivel de vino va ligado al scroll: vacía en TAPAS & SNACKS, llena al llegar a DESSERTS, y se vacía al subir (`menu.js`, ScrollTrigger con `scrub`). Ojo: no poner `overflow: hidden` en los ancestros de la copa (rompe el sticky; se usa `overflow: clip`).
+
+## v15 · Intro "El tejido andino"
+- Reemplaza la intro del pan/copa/telón. 0–1,2 s: cuatro cenefas andinas (rojo, naranja, mostaza, salvia, magenta sobre crema, filo dorado) se tejen alrededor del recuadro #0E4D5C · 1,1–2,0 s: la firma "Pan y Vino" se escribe · 2,0–2,8 s: el marco se desliza fuera, se ve el salón; la firma queda anclada y emergen subtítulo, frase y botones.
+- La firma de la intro se coloca exactamente sobre la del Hero y esta toma el relevo al final (sin parpadeo). Colores y motivos: `CENEFA` y `CONFIG` al inicio de js/main.js; colores base en css/style.css (`--intro-bg`).
+- Skip abajo a la derecha solo mientras corre; visita repetida y reduced-motion saltan la intro. Menú, Our story, chatbot y drawer de reservas no se tocaron.

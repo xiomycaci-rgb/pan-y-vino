@@ -85,47 +85,18 @@
   </div>
 
   <!-- ═══════════════════════════════════════════
-       🍞🍷 INTRO · PAN Y VINO (2,9 s) · pan que se parte + copa que se llena + telón en dos hojas
+       🧶 INTRO · EL TEJIDO ANDINO (2,8 s) · la cenefa se teje alrededor, la firma se escribe y el marco se abre hacia el Hero
        Overlay visual: el Hero (H1, textos y botones) ya está cargado debajo y NO se oculta con display:none.
+       Las 4 cenefas se construyen con JavaScript (js/main.js → construirTejido) con los colores de abajo.
        ═══════════════════════════════════════════ -->
   <div id="intro" aria-hidden="true">
-    <div class="cur cur--t"></div>
-    <div class="cur cur--b"></div>
-    <div class="intro-stage">
-      <svg class="intro-art" viewBox="-17 0 400 320">
-        <defs>
-          <clipPath id="bowl-clip"><path d="M249 132 C247 182 266 222 290 227 C314 222 333 182 331 132 Z"/></clipPath>
-        </defs>
-        <!-- 🍷 vino: un hilo cae desde arriba y la copa se llena -->
-        <g clip-path="url(#bowl-clip)"><g class="liq-y"><g class="liq-w"><path d="M180 0 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V120 H180 Z" fill="#9E2A2B"/></g></g></g>
-        <line class="stream" x1="290" y1="-900" x2="290" y2="214" pathLength="1" stroke="#9E2A2B" stroke-width="3.2" stroke-linecap="round"/>
-        <!-- 🍷 copa vacía a trazo fino -->
-        <g fill="none" stroke="#F5EFE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path class="draw" pathLength="1" d="M249 132 C247 182 266 222 290 227 C314 222 333 182 331 132"/>
-          <path class="draw" pathLength="1" d="M249 132 C262 124 318 124 331 132 C318 140 262 140 249 132 Z"/>
-          <path class="draw" pathLength="1" d="M290 227 L290 276"/>
-          <path class="draw" pathLength="1" d="M256 281 C256 274 324 274 324 281 C324 288 256 288 256 281 Z"/>
-        </g>
-        <!-- 🍞 pan artesanal redondo: dos mitades que se separan -->
-        <g fill="none" stroke="#F5EFE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <g class="half half--l">
-            <path class="draw" pathLength="1" d="M105 160 C66 160 35 184 35 215 C35 246 66 270 105 270 Z"/>
-            <path class="draw" pathLength="1" d="M58 186 C66 193 70 200 72 209"/>
-            <path class="draw" pathLength="1" d="M44 214 C52 220 56 227 57 235"/>
-          </g>
-          <g class="half half--r">
-            <path class="draw" pathLength="1" d="M105 160 C144 160 175 184 175 215 C175 246 144 270 105 270 Z"/>
-            <path class="draw" pathLength="1" d="M138 186 C146 193 150 200 152 209"/>
-            <path class="draw" pathLength="1" d="M124 232 C131 237 135 243 136 251"/>
-          </g>
-          <!-- ♨️ tres hilos de vapor -->
-          <path class="steam" pathLength="1" d="M85 148 C79 138 91 130 85 120 C79 110 91 102 85 92"/>
-          <path class="steam" pathLength="1" d="M105 142 C99 132 111 124 105 114 C99 104 111 96 105 86"/>
-          <path class="steam" pathLength="1" d="M125 148 C119 138 131 130 125 120 C119 110 131 102 125 92"/>
-        </g>
-      </svg>
-      <p class="intro-name">PAN Y VINO · TALLINN</p>
-    </div>
+    <div class="tw-bg"></div>
+    <div class="tw-panel"></div>
+    <div class="tw tw--t"><div class="tw-in"></div></div>
+    <div class="tw tw--b"><div class="tw-in"></div></div>
+    <div class="tw tw--l"><div class="tw-in"></div></div>
+    <div class="tw tw--r"><div class="tw-in"></div></div>
+    <div class="tw-sign"><img src="img/logo-script.webp" alt="" width="957" height="660"></div>
   </div>
   <button id="skip" type="button">Skip</button>
 
