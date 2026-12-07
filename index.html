@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pan y Vino · Peruvian Wine Bar in Tallinn</title>
   <meta name="description" content="Pan y Vino is a Peruvian wine bar in Tallinn: wine, tapas, grilled dishes and traditional Peruvian ceviche in a stone-walled hall lit by candles. Reserve your table on WhatsApp.">
-  <meta name="theme-color" content="#0E2B33">
+  <meta name="theme-color" content="#0E4D5C">
+  <!-- 🎨 Primer fotograma: azul petróleo de la marca desde el milisegundo 0 (nunca marrón ni blanco) -->
+  <style>html{background:#0E4D5C}html.seen{background:#0E1F2F}</style>
 
   <!-- 🔗 Redes sociales (cuando haya dominio, cambia la URL y añade og:image) -->
   <meta property="og:type" content="restaurant">
@@ -85,15 +87,14 @@
   </div>
 
   <!-- ═══════════════════════════════════════════
-       🧶 INTRO · LA MANTA ANDINA (2,7 s) · la manta se teje a pantalla completa, la firma se escribe en el cuadro central y la manta se descorre hacia el Hero
+       🧶 INTRO · LA MANTA ANDINA (3,8 s) · la manta se teje a pantalla completa, la firma se escribe en el cuadro central y la manta se descorre hacia el Hero
        Overlay visual: el Hero (H1, textos y botones) ya está cargado debajo y NO se oculta con display:none.
        La manta se construye con JavaScript (js/main.js → construirManta); colores y franjas en MANTA al inicio de main.js.
        ═══════════════════════════════════════════ -->
   <div id="intro" aria-hidden="true">
     <div class="tw-bg"></div>
     <!-- 🧶 la manta andina: UNA sola pieza continua mientras está cerrada; JavaScript la divide en dos mitades solo al abrirse -->
-    <div class="manta"><div class="manta-in"></div></div>
-    <div class="tw-panel"></div>
+    <div class="manta"><div class="manta-in"></div><div class="tw-panel"></div></div>   <!-- el cuadro central viaja dentro de la manta: al abrirse se parte con ella -->
     <div class="tw-sign"><img src="img/logo-script.webp" alt="" width="957" height="660"></div>
   </div>
   <button id="skip" type="button">Skip</button>

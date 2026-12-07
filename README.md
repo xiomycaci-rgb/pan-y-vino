@@ -95,8 +95,9 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 - `#menu`: fondo `var(--noche)` = `#0E1F2F` (idéntico a Story y body) y tarjeta marfil `#F7F3EB` con texto `#13262E`; precios y detalles en vino `#9E2A2B`.
 - Copa `sticky` (`top: 120px` en escritorio) cuyo nivel de vino va ligado al scroll: vacía en TAPAS & SNACKS, llena al llegar a DESSERTS, y se vacía al subir (`menu.js`, ScrollTrigger con `scrub`). Ojo: no poner `overflow: hidden` en los ancestros de la copa (rompe el sticky; se usa `overflow: clip`).
 
-## v17 · Intro "La manta andina" (pulida)
-- Fondo petróleo #0E4D5C desde el primer milisegundo (sin pantalla crema ni marrón); la manta no tiene fondo propio y solo se ve donde ya se tejió.
-- Telar 0–1,4 s: cada franja se desliza con `clip-path` alternando sentido (lanzadera), 60 ms de cascada entre franjas (las simétricas arriba/abajo salen a la vez). 0,4–1,4 s: emerge el cuadro central (#0E4D5C, filo #E8B84B) y se dibuja la firma.
-- La manta es UNA sola pieza continua mientras está cerrada (sin costura central). Solo a los 1,8 s se divide en dos mitades (con 1 px de solape, sin borde ni sombra) que se descorren 0,7 s con cubic-bezier(0.76,0,0.24,1) hasta 2,5 s; la firma queda fija y emergen subtítulo, frase y botones. Skip se oculta a los 1,8 s.
-- Ajustes: `CONFIG` y `MANTA` al inicio de js/main.js.
+## v18 · Intro "La manta andina" cinematográfica (3,8 s)
+- 0,0 s: fondo petróleo #0E4D5C (también en el `<html>` antes de cargar el CSS; sin fotograma marrón/blanco).
+- 0,0–2,2 s: telar pausado; cada franja tarda 0,7 s en cruzar (sentido alterno) y la cascada avanza desde los bordes superior e inferior hacia el centro. 1,0–2,2 s: emerge el cuadro central (#0E4D5C, filo #E8B84B) y se dibuja la firma.
+- 2,2–2,8 s: pausa de respiro (todo quieto).
+- 2,8–3,8 s: las dos mitades de la manta (el cuadro central se parte con ellas, sin fundidos) se deslizan 1,0 s con cubic-bezier(0.76,0,0.24,1) mientras la firma queda fija sobre el salón. Subtítulo, frase y botones emergen desde 3,1 s. Skip se oculta a los 2,8 s.
+- El seguro CSS (por si falla el JS) pasó a 6,5 s. Tiempos en `CONFIG`, franjas en `MANTA` (js/main.js).

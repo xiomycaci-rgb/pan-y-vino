@@ -44,9 +44,9 @@ html.seen #intro { visibility: hidden; }
 html.intro-on #site-header { opacity: 0; visibility: hidden; }
 html.intro-done #site-header { animation: hdr-in .6s ease both; }
 @keyframes hdr-in { from { opacity: 0; } to { opacity: 1; } }
-/* 🛟 seguro por si el JavaScript falla: a los 4 s todo queda visible */
-html.intro-on #intro { animation: seguro-intro .3s ease 4s forwards; }
-html.intro-on #site-header { animation: seguro-header 0s linear 4s forwards; }
+/* 🛟 seguro por si el JavaScript falla: a los 6,5 s todo queda visible */
+html.intro-on #intro { animation: seguro-intro .3s ease 6.5s forwards; }
+html.intro-on #site-header { animation: seguro-header 0s linear 6.5s forwards; }
 @keyframes seguro-intro { to { opacity: 0; visibility: hidden; } }
 @keyframes seguro-header { to { opacity: 1; visibility: visible; } }
 
