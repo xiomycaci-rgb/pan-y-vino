@@ -95,7 +95,8 @@ Moneda (€) · precio del Grilled Entrecote (26.00, corregido a mano en la cart
 - `#menu`: fondo `var(--noche)` = `#0E1F2F` (idéntico a Story y body) y tarjeta marfil `#F7F3EB` con texto `#13262E`; precios y detalles en vino `#9E2A2B`.
 - Copa `sticky` (`top: 120px` en escritorio) cuyo nivel de vino va ligado al scroll: vacía en TAPAS & SNACKS, llena al llegar a DESSERTS, y se vacía al subir (`menu.js`, ScrollTrigger con `scrub`). Ojo: no poner `overflow: hidden` en los ancestros de la copa (rompe el sticky; se usa `overflow: clip`).
 
-## v16 · Intro "La manta andina"
-- Manta andina a pantalla completa (franjas anchas de rombos, zigzags, soles, triángulos y damero en rojo, naranja, mostaza, salvia, magenta y teal sobre crema, con hilos dorados). Se teje en ondas horizontales de 1,2 s (cubic-bezier(0.22,1,0.36,1)), alternando el sentido de cada franja, mientras la firma "Pan y Vino" se dibuja en tinta blanca dentro de un cuadro verde petróleo #0E4D5C con filo dorado #E8B84B de 3 px.
-- A los 2,1 s la manta se descorre desde el centro en dos mitades (izquierda y derecha) y revela el salón; la firma queda fija (la de la intro se superpone exacta a la del Hero y esta toma el relevo) y emergen subtítulo, frase y botones. Skip: abajo a la derecha, se oculta al empezar a abrirse.
-- Ajustes en js/main.js: `CONFIG` (tiempos, lado mínimo del cuadro) y `MANTA` (franjas, colores y grosores; se espeja hacia abajo). Visita repetida y reduced-motion saltan la intro.
+## v17 · Intro "La manta andina" (pulida)
+- Fondo petróleo #0E4D5C desde el primer milisegundo (sin pantalla crema ni marrón); la manta no tiene fondo propio y solo se ve donde ya se tejió.
+- Telar 0–1,4 s: cada franja se desliza con `clip-path` alternando sentido (lanzadera), 60 ms de cascada entre franjas (las simétricas arriba/abajo salen a la vez). 0,4–1,4 s: emerge el cuadro central (#0E4D5C, filo #E8B84B) y se dibuja la firma.
+- La manta es UNA sola pieza continua mientras está cerrada (sin costura central). Solo a los 1,8 s se divide en dos mitades (con 1 px de solape, sin borde ni sombra) que se descorren 0,7 s con cubic-bezier(0.76,0,0.24,1) hasta 2,5 s; la firma queda fija y emergen subtítulo, frase y botones. Skip se oculta a los 1,8 s.
+- Ajustes: `CONFIG` y `MANTA` al inicio de js/main.js.

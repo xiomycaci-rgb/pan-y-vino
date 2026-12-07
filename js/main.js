@@ -8,10 +8,11 @@
 
   /* ───────────── ⚙️ CONFIG (tiempos de la intro, en segundos) ───────────── */
   var CONFIG = {
-    tejidoIni: 0.0, tejidoFin: 1.2,    // 0,0–1,2 s: la manta se teje a pantalla completa (ondas horizontales, hilo a hilo)
-    firmaIni: 0.3, firmaFin: 1.5,      // 0,3–1,5 s: al mismo tiempo, la firma "Pan y Vino" se dibuja en tinta blanca dentro del cuadro
-    aperturaIni: 2.1, aperturaFin: 2.95,// 2,1 s: la manta se descorre desde el centro hacia izquierda y derecha; la firma se queda
-    textoIni: 2.35,                    // subtítulo, frase y botones emergen (uno tras otro, 0,1 s de diferencia)
+    tejidoIni: 0.0, tejidoFin: 1.4,    // 0,0–1,4 s: la manta se teje franja a franja (lanzadera: sentido alterno, 60 ms de cascada)
+    cascada: 0.06,                     // retraso entre franjas (s)
+    cuadroIni: 0.4, firmaIni: 0.4, firmaFin: 1.4,   // 0,4–1,4 s: emerge el cuadro central y se dibuja la firma blanca
+    aperturaIni: 1.8, aperturaFin: 2.5,// 1,8–2,5 s: la manta se parte en dos mitades y se descorre (la firma se queda)
+    textoIni: 2.0,                     // subtítulo, frase y botones emergen (uno tras otro, 0,1 s de diferencia)
     cuadro: 340,                       // lado mínimo del cuadro verde petróleo (px); crece lo justo si la firma no cabe
     avisoSeg: 5                        // 💧 si no hay scroll en estos segundos, se resalta el indicador
   };
@@ -111,10 +112,10 @@
   else { salonImg.addEventListener('load', marcarSalon); salonImg.addEventListener('error', marcarSalon); }
 
   /* ═══════════════════════════════════════════
-     🧶 INTRO · LA MANTA ANDINA (3,0 s)
-     0,0–1,2  la manta andina se teje a pantalla completa (franjas con rombos, zigzags y soles) mientras
+     🧶 INTRO · LA MANTA ANDINA (2,7 s)
+     0,0–1,4  la manta andina se teje a pantalla completa (franjas con rombos, zigzags y soles) mientras
               la firma "Pan y Vino" se dibuja en el cuadro central
-     2,1–2,95 la manta se descorre desde el centro (dos mitades); la firma queda anclada; emergen subtítulo y botones
+     1,8–2,5 la manta se descorre desde el centro (dos mitades); la firma queda anclada; emergen subtítulo y botones
      ═══════════════════════════════════════════ */
   var yaVisto = html.classList.contains('seen');
   var introTl = null, introFin = false;
@@ -198,20 +199,29 @@
     gsap.set(['.tagline', '.support', '.ctas'], { opacity: 0, y: 14 });
 
     var tl = introTl = gsap.timeline({ defaults: { ease: 'none' }, onComplete: terminarIntro });
-    // 0,0–1,2 · la manta se teje en ondas: cada franja se desliza (una hacia la derecha, la siguiente hacia la izquierda), de arriba abajo
-    var dur = 0.72, paso = (C.tejidoFin - C.tejidoIni - dur) / (filas[0].n - 1);
-    gsap.set(filas.map(function (f) { return f.el; }), { clipPath: function (k) { return filas[k].i % 2 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'; } });
-    filas.forEach(function (f) { tl.to(f.el, { clipPath: 'inset(0% 0% 0% 0%)', duration: dur, ease: telar }, C.tejidoIni + f.i * paso); });
-    tl.fromTo(cuadro, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: telar }, 0.15);
-    // 0,3–1,5 · a la vez, la firma se dibuja en tinta blanca (revelado fluido con máscara)
+    // 0,0–1,4 · telar: cada franja se desliza con una máscara; el sentido se alterna como la lanzadera (1.ª de izquierda a derecha, 2.ª de derecha a izquierda…).
+    //           Las franjas simétricas (arriba/abajo) salen a la vez, con 60 ms de cascada entre cada par.
+    var n = filas[0].n, pares = Math.ceil(n / 2), dur = C.tejidoFin - C.tejidoIni - (pares - 1) * C.cascada;
+    var turno = function (f) { return Math.min(f.i, n - 1 - f.i); };
+    gsap.set(filas.map(function (f) { return f.el; }), { clipPath: function (k) { return turno(filas[k]) % 2 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'; } });
+    filas.forEach(function (f) { tl.to(f.el, { clipPath: 'inset(0% 0% 0% 0%)', duration: dur, ease: telar }, C.tejidoIni + turno(f) * C.cascada); });
+    // 0,4–1,4 · a la vez emerge el cuadro central y se dibuja la firma en tinta blanca
+    tl.fromTo(cuadro, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: telar }, C.cuadroIni);
     tl.fromTo(firma, { '--p': -14 }, { '--p': 100, duration: C.firmaFin - C.firmaIni, ease: 'power1.inOut' }, C.firmaIni);
-    // 2,1 · la manta se descorre desde el centro; el Skip desaparece apenas empieza a abrirse
-    var ap = C.aperturaFin - C.aperturaIni;
-    tl.call(function () { skip.style.display = 'none'; }, null, C.aperturaIni);
-    tl.set('.tw-bg', { opacity: 0 }, C.aperturaIni);
-    tl.to('.manta--l', { xPercent: -101, duration: ap, ease: suave }, C.aperturaIni);
-    tl.to('.manta--r', { xPercent: 101, duration: ap, ease: suave }, C.aperturaIni);
-    tl.to(cuadro, { opacity: 0, scale: 1.04, duration: 0.45, ease: 'power1.out' }, C.aperturaIni);
+    // 1,8 · SOLO ahora se divide la manta en dos mitades (clones pegados, con 1 px de solape: sin costura ni sombra) y se descorren
+    var ap = C.aperturaFin - C.aperturaIni, manta = $('#intro .manta'), derecha = null;
+    tl.call(function () {
+      skip.style.display = 'none';                                // el Skip desaparece apenas empieza a abrirse
+      derecha = manta.cloneNode(true);
+      manta.parentNode.insertBefore(derecha, manta.nextSibling);
+      manta.style.clipPath = 'inset(0 calc(50% - 1px) 0 0)';      // mitad izquierda
+      derecha.style.clipPath = 'inset(0 0 0 calc(50% - 1px))';    // mitad derecha
+      gsap.set('.tw-bg', { opacity: 0 });
+      gsap.fromTo(manta, { xPercent: 0 }, { xPercent: -100, duration: ap, ease: suave });
+      gsap.fromTo(derecha, { xPercent: 0 }, { xPercent: 100, duration: ap, ease: suave });
+    }, null, C.aperturaIni);
+    tl.to(cuadro, { opacity: 0, scale: 1.04, duration: 0.4, ease: 'power1.out' }, C.aperturaIni);
+    tl.to({}, { duration: ap }, C.aperturaIni);                  // mantiene la línea de tiempo viva hasta que las mitades salen
     // la firma NO se mueve ni se desvanece; debajo emergen subtítulo, frase y botones
     ['.tagline', '.support', '.ctas'].forEach(function (s, i) {
       tl.to(s, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, C.textoIni + i * 0.1);

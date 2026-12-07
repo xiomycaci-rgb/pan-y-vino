@@ -85,15 +85,14 @@
   </div>
 
   <!-- ═══════════════════════════════════════════
-       🧶 INTRO · LA MANTA ANDINA (3,0 s) · la manta se teje a pantalla completa, la firma se escribe en el cuadro central y la manta se descorre hacia el Hero
+       🧶 INTRO · LA MANTA ANDINA (2,7 s) · la manta se teje a pantalla completa, la firma se escribe en el cuadro central y la manta se descorre hacia el Hero
        Overlay visual: el Hero (H1, textos y botones) ya está cargado debajo y NO se oculta con display:none.
        La manta se construye con JavaScript (js/main.js → construirManta); colores y franjas en MANTA al inicio de main.js.
        ═══════════════════════════════════════════ -->
   <div id="intro" aria-hidden="true">
     <div class="tw-bg"></div>
-    <!-- 🧶 la manta andina cubre toda la pantalla en dos mitades (izquierda/derecha) que se descorren desde el centro -->
-    <div class="manta manta--l"><div class="manta-in"></div></div>
-    <div class="manta manta--r"><div class="manta-in"></div></div>
+    <!-- 🧶 la manta andina: UNA sola pieza continua mientras está cerrada; JavaScript la divide en dos mitades solo al abrirse -->
+    <div class="manta"><div class="manta-in"></div></div>
     <div class="tw-panel"></div>
     <div class="tw-sign"><img src="img/logo-script.webp" alt="" width="957" height="660"></div>
   </div>

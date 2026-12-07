@@ -27,13 +27,12 @@ a { color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ─────────────  🧶 INTRO · LA MANTA ANDINA (overlay visual, nunca display:none en el Hero)  ───────────── */
+html.intro-on, html.intro-on body { background: var(--intro-bg); }   /* azul petróleo desde el primer milisegundo */
 #intro { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
 html.seen #intro { visibility: hidden; }
 .tw-bg { position: absolute; inset: 0; background: var(--intro-bg); }
-.manta { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; will-change: transform; }
-.manta--l { left: 0; } .manta--r { left: 50%; }
-.manta-in { position: absolute; top: 0; height: 100%; width: 200%; display: flex; flex-direction: column; background: #FFF6E4; }   /* cada mitad contiene la manta entera; solo se ve su mitad */
-.manta--l .manta-in { left: 0; } .manta--r .manta-in { left: -100%; }
+.manta { position: absolute; inset: 0; will-change: transform; }
+.manta-in { position: absolute; inset: 0; display: flex; flex-direction: column; }   /* sin fondo propio: la manta se ve solo donde ya se tejió (nunca una pantalla crema vacía) */
 .tw-row { min-height: 0; width: 100%; will-change: clip-path; }
 .tw-row svg { display: block; width: 100%; height: 100%; }
 .tw-panel { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 3px solid #E8B84B; background: var(--intro-bg); box-shadow: 0 0 0 5px #FFF6E4, 0 22px 60px rgba(0, 0, 0, .35); }   /* cuadro central con filo dorado */
